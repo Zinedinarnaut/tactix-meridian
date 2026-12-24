@@ -1,0 +1,16 @@
+Atlas Zero
+Adapted from Vercel Labs zerolang under the Apache License, Version 2.0.
+Copyright 2026 Vercel, Inc.
+https://github.com/vercel-labs/zerolang/tree/02fe89970ffa63fda55ab255afe9c7d84c7cb7dc
+
+Atlas ported the hex parser, byte formatting, edit checks, project workflow,
+test runner, authenticated receipts and revision publishing to Rust. Sources
+include src/verify/{parse-hex,bytes}.ts, src/cli/commands.ts,
+src/project/project.ts, src/host/runner.ts, src/receipt/{key,receipt}.ts,
+src/store/store.ts and their tests. Atlas adapts the verification approach
+to a bounded ARM64 instruction set with two decoders and a Rust interpreter.
+The original x86-64 decoder and Linux guest are not bundled.
+
+Atlas MEN restricts its scoring program to two editable constants and binds
+its own authenticated history to the paired routes. See zerolang-LICENSE
+in the Atlas release or LICENSE in the Atlas Zero source distribution.

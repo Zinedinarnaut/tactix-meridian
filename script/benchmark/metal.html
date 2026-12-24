@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset=utf-8>
+<title>TACTIX Meridian graphics check</title>
+<link rel=icon href="data:,">
+<style>body{font:16px system-ui;margin:40px;color-scheme:light dark;background:Canvas;color:CanvasText}</style>
+<h2>TACTIX Meridian graphics check</h2>
+<p>Testing WebGL and WebGPU on a temporary page…</p>
+<canvas width="320" height="120"></canvas>
+<script>
+(async () => {
+  const result = { action: 'done', webglPixel: false, webgpuCompute: false };
+  try {
+    const gl = document.querySelector('canvas').getContext('webgl2');
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    result.renderer = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : 'unknown';
+    gl.clearColor(0.125,0.75,0.625,1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    const pixel = new Uint8Array(4);
+    gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+    result.webglPixel = gl.getError()===gl.NO_ERROR && [32,191,159,255].every((v,i)=>Math.abs(v-pixel[i])<=1);
+    const adapter = await navigator.gpu.requestAdapter();
+    result.fallback = adapter.info.isFallbackAdapter;
+    result.vendor = adapter.info.vendor;
+    const d = await adapter.requestDevice();
+    const out = d.createBuffer({size:1024,usage:GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC});
+    const read = d.createBuffer({size:1024,usage:GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST});
+    const shader = d.createShaderModule({code:`
+        @group(0) @binding(0) var<storage, read_write> out: array<u32>;
+        @compute @workgroup_size(64)
+        fn main(@builtin(global_invocation_id) gid: vec3u) { out[gid.x] = 13u + gid.x * gid.x; }
+    `});
+    const pipe = await d.createComputePipelineAsync({layout:'auto', compute:{module:shader, entryPoint:'main'}});
+    const args = d.createBindGroup({layout:pipe.getBindGroupLayout(0), entries:[{binding:0,resource:{buffer:out}}]});
+    const cmd = d.createCommandEncoder(), pass = cmd.beginComputePass();
+    pass.setPipeline(pipe);
+    pass.setBindGroup(0, args);
+    pass.dispatchWorkgroups(4);
+    pass.end();
+    cmd.copyBufferToBuffer(out,0,read,0,1024);
+    d.queue.submit([cmd.finish()]);
+    await read.mapAsync(GPUMapMode.READ);
+    result.webgpuCompute = new Uint32Array(read.getMappedRange()).every((v,i)=> v===13+i*i);
+    read.unmap();
+    d.destroy();
+  } catch (e) { result.error = String(e); }
+  await new Promise(r=>setTimeout(r,500));
+  await fetch('/event', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(result)});
+})();
+</script>

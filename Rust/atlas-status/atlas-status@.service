@@ -1,0 +1,32 @@
+[Unit]
+Description=Measure TACTIX Meridian Redis and database response times
+
+[Service]
+ExecStart=/usr/local/bin/atlas-status
+DynamicUser=yes
+User=atlas-status-check
+LoadCredential=data-services.json:/etc/atlas-accounts/data-services.json
+StandardInput=socket
+StandardOutput=socket
+StandardError=null
+RuntimeMaxSec=2s
+TimeoutStopSec=1s
+TasksMax=8
+MemoryMax=64M
+LimitCORE=0
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1/32
+RestrictSUIDSGID=yes
+MemoryDenyWriteExecute=yes
+LockPersonality=yes

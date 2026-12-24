@@ -1,0 +1,15 @@
+module AtlasDotCore {
+    header "atlas_dot_policy.h"
+    header "atlas_dot_commit.h"
+    header "atlas_dot_request.h"
+    header "atlas_dot_rig.h"
+    header "atlas_dot_stream.h"
+    header "atlas_history.h"
+    header "atlas_sync.h"
+    header "atlas_tabs.h"
+    header "atlas_visits.h"
+    header "atlas_session.h"
+    header "atlas_bookmarks.h"
+    header "atlas_downloads.h"
+    export *
+}

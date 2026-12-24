@@ -1,0 +1,34 @@
+[Unit]
+Description=Dot scheduled research and reminders
+After=network-online.target atlas-accounts.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+User=atlas-dot
+StateDirectory=atlas-dot
+StateDirectoryMode=0700
+EnvironmentFile=/etc/atlas-dot.conf
+ExecStart=/usr/local/bin/atlas-dot
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+CapabilityBoundingSet=
+MemoryMax=192M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

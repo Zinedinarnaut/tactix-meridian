@@ -1,0 +1,15 @@
+# Avatar decorations
+
+Profile → profile picture → Avatar decorations opens the shared Mac/iPhone picker. It contains 637 supplied designs, searchable by title or ID, with None, one live preview, Save and Cancel. Only the selected overlay animates; grid cells use still thumbnails. Cancel keeps the previous choice. Editing is bound to its original account/store and refuses a changed owner.
+
+The original avatar image and animation bytes are retained. A decoration is a separate overlay, drawn outside the avatar's circular clipping. Playback follows visibility, scene activity, Reduce Motion and the system animated-image preference.
+
+`Resources/AvatarDecorations/` contains a version-one catalog and 128-pixel still previews, about 10.7 MiB combined. The supplied original collection is about 563 MiB and is not bundled into either app. `iOS/tools/prepare_avatar_decorations.swift` regenerates the media catalog/previews. It does not run instructions from the supplied folder.
+
+Selected originals download only from the configured Meridian account HTTPS origin, using the existing authenticated session and refusing redirects/cookies. The client checks the catalog's exact byte count and SHA-256. Generic artwork is cached in the existing encrypted profile vault; memory caches have cost limits and the disk index retains three selected assets. Decoding runs off the main actor, limits dimensions to 192 pixels and adjusts resolution for long animations to stay within eight million decoded pixels. A bundled still remains available offline.
+
+Decoration choices use a third `decoration` kind in the existing account media CAS/revision, receipt, tombstone and crash-journal workflow. Its decoded payload is at most 1,024 bytes of strict JSON: `{"id":"pink_headset","version":1}`. IDs contain 1–128 lowercase ASCII letters, digits or underscores. Safe unknown IDs are preserved for forward compatibility; None is the existing deletion mutation. Avatar and banner records are unchanged.
+
+The Rust account service accepts authenticated metadata at `/v1/browser/profile-media/decoration` and GET artwork at `/v1/browser/avatar-decorations/{id}`. The latter requires the native `browser:session` scope, an exact catalog ID, an operator-staged immutable file with matching size/hash, and a per-account rate limit. No remote URL or client filesystem path is followed. Originals are capped at six MiB. Anonymous requests receive 401; private Home routes remain unavailable from this listener.
+
+The optional operator `decorationAssetsDirectory` points to `catalog.json` plus original `id.png` files. `tools/accounts_api.py install --decoration-assets /absolute/staged/directory --sync` initializes the extended PostgreSQL CHECK constraints transactionally, retaining rows, revisions, receipts and the original encryption key. Stage and verify artwork before installing the service. The installer keeps the previous listener configuration until its signed replacement is ready. Existing server-side encryption remains encryption at rest, rather than end-to-end encryption.

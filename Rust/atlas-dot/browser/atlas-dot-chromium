@@ -1,0 +1,7 @@
+# Ubuntu's user namespace policy requires an exception for the Chromium sandbox.
+# Applied explicitly by systemd to the root-owned Dot service in its private root.
+abi <abi/4.0>,
+include <tunables/global>
+profile atlas-dot-chromium flags=(unconfined) {
+  userns,
+}

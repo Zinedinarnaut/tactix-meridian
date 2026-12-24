@@ -1,0 +1,51 @@
+[Unit]
+Description=TACTIX Meridian Mesh Encrypted Network gateway
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+DynamicUser=yes
+EnvironmentFile=/etc/atlas-men/gateway.conf
+LoadCredential=browser.key:/etc/atlas-men/browser.key
+LoadCredential=browser.cert:/etc/atlas-men/browser.cert
+LoadCredential=browser.peer:/etc/atlas-men/browser.peer
+LoadCredential=dot.key:/etc/atlas-men/dot.key
+LoadCredential=dot.cert:/etc/atlas-men/dot.cert
+LoadCredential=dot.peer:/etc/atlas-men/dot.peer
+LoadCredential=agent.key:/etc/atlas-men/agent.key
+LoadCredential=agent.cert:/etc/atlas-men/agent.cert
+LoadCredential=agent.peer:/etc/atlas-men/agent.peer
+LoadCredential=services.key:/etc/atlas-men/services.key
+LoadCredential=services.cert:/etc/atlas-men/services.cert
+LoadCredential=services.peer:/etc/atlas-men/services.peer
+# systemd may grant access to %d by ACL. Give the gateway an owner-only
+# credential directory in volatile storage without relaxing file checks.
+RuntimeDirectory=atlas-men
+RuntimeDirectoryMode=0700
+ExecStartPre=/usr/bin/install -m 0600 -t %t/atlas-men %d/browser.key %d/browser.cert %d/browser.peer %d/dot.key %d/dot.cert %d/dot.peer %d/agent.key %d/agent.cert %d/agent.peer %d/services.key %d/services.cert %d/services.peer
+ExecStart=/usr/local/bin/atlas-men gateway --dir %t/atlas-men --address ${MEN_ADDRESS} --port ${MEN_PORT}
+Restart=on-failure
+RestartSec=8
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+ProtectClock=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=
+MemoryMax=320M
+TasksMax=64
+LimitNOFILE=1024
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

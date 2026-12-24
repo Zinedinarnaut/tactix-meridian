@@ -1,0 +1,45 @@
+[Unit]
+Description=Dot disposable Chromium research tabs
+Requires=atlas-dot-browser.socket atlas-dot-egress.socket
+After=atlas-dot-browser.socket atlas-dot-egress.socket apparmor.service
+
+[Service]
+User=atlas-dot-web
+Group=atlas-dot-web
+AppArmorProfile=atlas-dot-chromium
+RootDirectory=/opt/atlas-dot-browser
+MountAPIVFS=yes
+BindReadOnlyPaths=/run/atlas-dot-egress.sock
+TemporaryFileSystem=/tmp:rw,nosuid,nodev,mode=1777,size=384M
+PrivateNetwork=yes
+# Only the separately sandboxed HTTPS connector needs the host resolver.
+InaccessiblePaths=-/etc/resolv.conf
+ExecStart=/usr/bin/python3 -E -s -B /usr/local/lib/atlas-dot/broker.py
+WorkingDirectory=/usr/local/lib/atlas-dot
+Environment=HOME=/tmp LANG=C.UTF-8
+UMask=0077
+NoNewPrivileges=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+CapabilityBoundingSet=
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+MemoryHigh=2000M
+MemoryMax=2600M
+# Allow brief bursts on the four-core worker. Yield CPU to accounts,
+# the relay and other services under contention.
+CPUQuota=360%
+CPUWeight=25
+CPUQuotaPeriodSec=10ms
+TasksMax=840
+LimitCORE=0
+LimitNOFILE=2048
+KillMode=control-group
+TimeoutStopSec=6s

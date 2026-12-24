@@ -1,0 +1,10 @@
+[Unit]
+Description=Private connection from the Dot planner to an isolated NOCA workspace
+
+[Socket]
+ListenStream=/run/atlas-noca-terminal.sock
+Accept=yes
+SocketGroup=atlas-noca-link
+SocketMode=0660
+RemoveOnStop=yes
+MaxConnections=3

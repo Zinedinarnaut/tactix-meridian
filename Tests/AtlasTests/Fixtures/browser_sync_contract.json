@@ -1,0 +1,58 @@
+{
+  "request": {
+    "version": 1,
+    "device": {
+      "id": "885C0DFF-995F-4689-8AC8-FC1DC4A908C9",
+      "name": "Atlas Test",
+      "platform": "macOS"
+    },
+    "cursor": 0,
+    "mutations": [
+      {
+        "id": "F1225DD8-21BF-54D1-9A8C-DCA2AFB931CC",
+        "kind": "bookmark",
+        "deleted": false,
+        "payload": {
+          "title": "Example",
+          "url": "https://example.org/"
+        },
+        "baseRevision": 0
+      }
+    ]
+  },
+  "response": {
+    "version": 1,
+    "cursor": 1,
+    "changes": [
+      {
+        "id": "F1225DD8-21BF-54D1-9A8C-DCA2AFB931CC",
+        "kind": "bookmark",
+        "deleted": false,
+        "payload": {
+          "title": "Example",
+          "url": "https://example.org/"
+        },
+        "revision": 1,
+        "deviceId": "885C0DFF-995F-4689-8AC8-FC1DC4A908C9",
+        "updatedAt": "2026-11-15T01:02:03.000Z"
+      }
+    ],
+    "acknowledged": [
+      {
+        "id": "F1225DD8-21BF-54D1-9A8C-DCA2AFB931CC",
+        "kind": "bookmark",
+        "revision": 1
+      }
+    ],
+    "conflicts": [],
+    "devices": [
+      {
+        "id": "885C0DFF-995F-4689-8AC8-FC1DC4A908C9",
+        "name": "Atlas Test",
+        "platform": "macOS",
+        "lastSeenAt": "2026-11-15T01:02:03.000Z"
+      }
+    ],
+    "hasMore": false
+  }
+}

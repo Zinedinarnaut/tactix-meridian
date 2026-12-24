@@ -1,0 +1,13 @@
+NVIDIA Open Computer Agent (NOCA)
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This product includes software developed by NVIDIA CORPORATION & AFFILIATES and third-party software. See THIRD_PARTY_NOTICES.md, THIRD_PARTY_DEPENDENCIES.csv, THIRD_PARTY_NPM_DEPENDENCIES.csv, and third_party/licenses/ for third-party attribution, licenses, and inventory scope.
+
+NVIDIA Open Computer Agent (NOCA) controllers
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+NVIDIA-authored source is licensed under the Apache License, Version 2.0.
+Third-party components retain their own terms. See THIRD_PARTY_NOTICES.md.
+
+Atlas embeds modified Python portions only. Upstream notices and inventories:
+https://github.com/NVIDIA/NOCA/tree/9f8e5467dd15b950cb00017c225e88d0e4275787

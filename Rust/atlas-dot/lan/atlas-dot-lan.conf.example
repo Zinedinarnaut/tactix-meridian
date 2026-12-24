@@ -1,0 +1,4 @@
+# Use the server's private LAN address, public account hostname and Tailscale IPv4.
+ATLAS_LAN_BIND=10.20.30.40:9443
+ATLAS_DOT_HOST=accounts.example.invalid
+ATLAS_TAIL_IP=100.64.12.34

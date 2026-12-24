@@ -1,0 +1,121 @@
+--- a/src/auth.rs
++++ b/src/auth.rs
+@@ -33,5 +33,7 @@
+ 
+ const ACCESS_SECONDS: i64 = 600;
+-const REFRESH_SECONDS: i64 = 30 * 24 * 60 * 60;
++#[path = "session_policy.rs"]
++mod session_policy;
++use session_policy::SessionPolicy;
+ const MAX_AUTH_BODY: usize = 8192;
+ const COLUMNS: &str = "u.id AS user_id,u.username,u.display_name,u.role,u.scopes,s.id AS session_id,s.access_expires_at,s.refresh_expires_at";
+@@ -206,4 +208,5 @@
+ 
+ pub struct Service {
++    policy: SessionPolicy,
+     postgres_url: String,
+     redis_url: String,
+@@ -220,5 +223,5 @@
+     /// An operator initializes auth_schema.sql separately using the private role.
+     pub async fn open_existing(postgres_url: &str, redis_url: &str) -> Result<Arc<Self>> {
+-        Self::open_mode(postgres_url, redis_url, "ctos:auth", false).await
++        Self::open_mode(postgres_url, redis_url, "ctos:auth", SessionPolicy::Atlas).await
+     }
+     pub async fn open_with_namespace(
+@@ -227,7 +230,7 @@
+         namespace: &str,
+     ) -> Result<Arc<Self>> {
+-        Self::open_mode(postgres_url, redis_url, namespace, true).await
+-    }
+-    async fn open_mode(postgres_url: &str, redis_url: &str, namespace: &str, initialize: bool) -> Result<Arc<Self>> {
++        Self::open_mode(postgres_url, redis_url, namespace, SessionPolicy::Home).await
++    }
++    async fn open_mode(postgres_url: &str, redis_url: &str, namespace: &str, policy: SessionPolicy) -> Result<Arc<Self>> {
+         if !namespace.starts_with("ctos:auth")
+             || namespace.len() > 120
+@@ -243,5 +246,5 @@
+         tokio::task::spawn_blocking(move || {
+             let mut pg = postgres_connection(&postgres_url)?;
+-            if initialize {
++            if matches!(policy, SessionPolicy::Home) {
+                 pg.batch_execute(include_str!("auth_schema.sql")).map_err(|_| unavailable())?;
+             } else {
+@@ -256,4 +259,5 @@
+                 redis_url,
+                 namespace,
++                policy,
+                 dummy_hash: hash_password("unmatched-household-account")?,
+                 workers: Arc::new(Semaphore::new(4)),
+@@ -360,5 +364,5 @@
+             tx.execute("INSERT INTO auth.users(id,username,display_name,password_hash,role,scopes,created_at) VALUES($1,$2,$3,$4,$5,$6,$7)", &[&user.id,&user.username,&user.display_name,&hash,&user.role,&user.scopes,&now()]).map_err(|e| if e.code()==Some(&postgres::error::SqlState::UNIQUE_VIOLATION){Error::http(409,"That household username already exists. Choose another username or sign in.")}else{unavailable()})?;
+             tx.execute("UPDATE auth.invitations SET used_at=$2 WHERE token_hash=$1", &[&invite_hash,&now()]).map_err(|_|unavailable())?;
+-            let response=insert_session(&mut tx,user,&device)?;
++            let response=insert_session(s, &mut tx,user,&device)?;
+             tx.commit().map_err(|_|unavailable())?;
+             s.cache(redis,&response.session.id,&digest(&response.session.access_token),ACCESS_SECONDS)?;
+@@ -398,5 +402,5 @@
+                 .map_err(|_| unavailable())?.is_some();
+             if !still_current { return Err(unauthorized()); }
+-            let response=insert_session(&mut tx,user,&device)?;
++            let response=insert_session(s, &mut tx,user,&device)?;
+             tx.commit().map_err(|_|unavailable())?;
+             s.cache(redis,&response.session.id,&digest(&response.session.access_token),ACCESS_SECONDS)?;
+@@ -430,5 +434,5 @@
+                     Error::http(409, "That username is already in use. Choose another username or sign in.")
+                 } else { unavailable() })?;
+-            let response = insert_session(&mut tx, account, &device)?;
++            let response = insert_session(s, &mut tx, account, &device)?;
+             tx.commit().map_err(|_| unavailable())?;
+             s.cache(redis, &response.session.id, &digest(&response.session.access_token), ACCESS_SECONDS)?;
+@@ -467,5 +471,5 @@
+             s.rate(redis,"refresh",&ip.to_string(),60,60)?;
+             let mut tx = pg.transaction().map_err(|_| unavailable())?;
+-            let row = tx.query_opt(&format!("SELECT {COLUMNS},r.used_at,r.expires_at FROM auth.refresh_tokens r JOIN auth.sessions s ON s.id=r.session_id JOIN auth.users u ON u.id=s.user_id WHERE r.token_hash=$1 FOR UPDATE OF s,r"), &[&token_hash]).map_err(|_| unavailable())?.ok_or_else(unauthorized)?;
++            let row = tx.query_opt(&format!("SELECT {COLUMNS},s.created_at,r.used_at,r.expires_at FROM auth.refresh_tokens r JOIN auth.sessions s ON s.id=r.session_id JOIN auth.users u ON u.id=s.user_id WHERE r.token_hash=$1 FOR UPDATE OF s,r"), &[&token_hash]).map_err(|_| unavailable())?.ok_or_else(unauthorized)?;
+             let sid: String = row.get("session_id"); let expiry: i64 = row.get("refresh_expires_at"); let at=now();
+             let revoked: bool = redis.exists(s.key("revoked",&sid)).map_err(|_| unavailable())?;
+@@ -479,10 +483,12 @@
+             }
+             let access=access_token(); let refresh=refresh_token(); let access_hash=digest(&access); let refresh_hash=digest(&refresh);
++            let expiry = s.policy.rotate(row.get("created_at"), at, expiry).ok_or_else(unauthorized)?;
+             let access_expiry=(at+ACCESS_SECONDS).min(expiry);
++            // Bound a cache failure to the uncommitted transaction so the old token remains usable.
++            s.cache(redis,&sid,&access_hash,access_expiry-at)?;
+             tx.execute("UPDATE auth.refresh_tokens SET used_at=$2 WHERE token_hash=$1", &[&token_hash,&at]).map_err(|_| unavailable())?;
+-            tx.execute("UPDATE auth.sessions SET access_hash=$2,access_expires_at=$3 WHERE id=$1", &[&sid,&access_hash,&access_expiry]).map_err(|_| unavailable())?;
++            tx.execute("UPDATE auth.sessions SET access_hash=$2,access_expires_at=$3,refresh_expires_at=$4 WHERE id=$1", &[&sid,&access_hash,&access_expiry,&expiry]).map_err(|_| unavailable())?;
+             tx.execute("INSERT INTO auth.refresh_tokens(token_hash,session_id,created_at,expires_at) VALUES($1,$2,$3,$4)", &[&refresh_hash,&sid,&at,&expiry]).map_err(|_| unavailable())?;
+             let user=user(&row); tx.commit().map_err(|_| unavailable())?;
+-            s.cache(redis,&sid,&access_hash,access_expiry-at)?;
+             Ok(sign_in(user,sid,access,refresh,access_expiry,expiry))
+         }).await
+@@ -582,5 +588,5 @@
+             let row=tx.query_opt("SELECT id AS user_id,username,display_name,role,scopes,disabled FROM auth.users WHERE id=$1 FOR UPDATE",&[&user_id]).map_err(|_|unavailable())?.ok_or_else(unauthorized)?;
+             if row.get::<_,bool>("disabled") || !row.get::<_,Vec<String>>("scopes").iter().any(|s|s=="browser:session") {return Err(unauthorized());}
+-            let response=insert_session(&mut tx,user(&row),&device)?;
++            let response=insert_session(s, &mut tx,user(&row),&device)?;
+             tx.commit().map_err(|_|unavailable())?;
+             s.cache(redis,&response.session.id,&digest(&response.session.access_token),ACCESS_SECONDS)?;
+@@ -642,5 +648,5 @@
+     )
+ }
+-pub(crate) fn insert_session(tx: &mut postgres::Transaction<'_>, user: User, device: &str) -> Result<SignIn> {
++pub(crate) fn insert_session(service: &Service, tx: &mut postgres::Transaction<'_>, user: User, device: &str) -> Result<SignIn> {
+     let at = now();
+     let sid = Uuid::new_v4().to_string();
+@@ -650,5 +656,5 @@
+     let refresh_hash = digest(&refresh);
+     let access_expiry = at + ACCESS_SECONDS;
+-    let refresh_expiry = at + REFRESH_SECONDS;
++    let refresh_expiry = service.policy.expires(at, at);
+     tx.execute("INSERT INTO auth.sessions(id,user_id,device_name,access_hash,access_expires_at,refresh_expires_at,created_at) VALUES($1,$2,$3,$4,$5,$6,$7)",&[&sid,&user.id,&device,&access_hash,&access_expiry,&refresh_expiry,&at]).map_err(|_|unavailable())?;
+     tx.execute("INSERT INTO auth.refresh_tokens(token_hash,session_id,created_at,expires_at) VALUES($1,$2,$3,$4)",&[&refresh_hash,&sid,&at,&refresh_expiry]).map_err(|_|unavailable())?;
+--- a/src/passkeys.rs
++++ b/src/passkeys.rs
+@@ -398,5 +398,5 @@
+                             .map_err(|_| auth::unavailable())?;
+                     }
+-                    let sign_in = auth::insert_session(&mut tx, account, "Atlas Passkey")?;
++                    let sign_in = auth::insert_session(service, &mut tx, account, "Atlas Passkey")?;
+                     service.cache_sign_in(redis, &sign_in)?;
+                     tx.commit().map_err(|_| auth::unavailable())?;

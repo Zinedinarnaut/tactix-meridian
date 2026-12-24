@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "clientID": "REPLACE_CLIENT_ID.apps.googleusercontent.com",
+  "clientSecret": "REPLACE_CLIENT_SECRET"
+}

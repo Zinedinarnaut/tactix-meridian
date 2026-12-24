@@ -1,0 +1,4 @@
+module AtlasSearch {
+    header "atlas_search.h"
+    export *
+}

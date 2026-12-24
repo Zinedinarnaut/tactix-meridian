@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Dot · Nemotron on Apple M4</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#101114;--panel:#181a1e;--ink:#f7f7fa;--muted:#b3b6bf;--line:#303239;--blue:#86bcff;--violet:#bca3ff;--mint:#78e6c1}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+main{width:min(966px,92%);margin:0 auto;padding:28px 0 60px}
+header,.head,.brand,.metric,.engine,.mode{display:flex;align-items:center}
+header,.head{justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{color:var(--muted);font-size:13px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.brand{color:var(--ink);font-size:16px;font-weight:650;gap:10px}
+.brand svg{color:var(--mint)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(33px,5vw,54px);line-height:1.09;letter-spacing:-.047em;margin:40px 0 14px;font-weight:670}
+h2{font-size:22px;line-height:1.25;letter-spacing:-.025em;font-weight:620}
+p,small,dd{color:var(--muted)}
+.lead{font-size:clamp(16px,2vw,19px);line-height:1.5;max-width:760px;margin-bottom:30px}
+.lead b{font-weight:590;color:var(--ink)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,28px);margin-top:19px}
+.head p{margin-top:5px;font-size:14px}
+.mode{background:#0f1013;padding:4px;border:1px solid var(--line);border-radius:12px;position:relative}
+.mode input{position:absolute;opacity:0;height:1px;width:1px}
+.mode label{padding:7px 13px;color:var(--muted);border-radius:8px;font-size:14px;font-weight:550;cursor:pointer;transition:background .2s}
+.mode input:checked+label{background:#34363d;color:#fff;box-shadow:0 1px 3px #0004}
+.mode input:focus-visible+label{outline:2px solid var(--blue);outline-offset:1px}
+.mode label:hover{color:white}
+.chart{margin-top:25px;display:grid;gap:21px}
+.metric{display:grid;grid-template-columns:200px minmax(0,1fr) 92px 86px;gap:16px}
+.hosted{--tint:var(--blue)}
+.local{--tint:var(--violet)}
+.think{--tint:var(--mint)}
+.engine{gap:11px}
+.engine::before,.key::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tint);flex:none}
+.engine b{font-size:15px;letter-spacing:-.01em;font-weight:600}
+small{display:block;font-size:13px;line-height:1.4;font-weight:400;margin-top:2px}
+.track{height:13px;background:#303238;border-radius:20px}
+.track i{display:block;width:var(--full);height:100%;border-radius:inherit;background:var(--tint);transition:width .26s ease}
+.reading{text-align:right;font-size:17px;font-weight:600;letter-spacing:-.018em}
+.score{text-align:right;font-size:14px;color:var(--muted)}
+.score b{color:var(--ink);font-weight:600}
+.first{display:none}
+main:has(#early:checked) .total{display:none}
+main:has(#early:checked) .first{display:inline}
+main:has(#early:checked) .track i{width:var(--early)}
+.note{border-top:1px solid var(--line);margin-top:24px;padding-top:15px;font-size:13px}
+table{border-spacing:0;width:100%;margin:14px 0 0;table-layout:fixed}
+th,td{text-align:right;padding:14px 2px;border-bottom:1px solid var(--line);vertical-align:middle}
+th:first-child{text-align:left;width:39%;padding-right:14px;font-weight:580}
+thead th{text-align:right;font-size:14px;font-weight:580}
+thead th:first-child{color:var(--muted)}
+.key::before{margin-right:6px;vertical-align:1px}
+tbody tr:last-child>*{border-bottom:none;padding-bottom:3px}
+td{font-size:14px}
+td span:first-child{display:inline-flex;align-items:center;gap:4px;font-weight:570}
+.pass{color:var(--mint)}
+.fail{color:#ffa792}
+td small{font-size:13px}
+.details{background:transparent;border:0;padding:15px 2px 0}
+.details h2{font-size:19px}
+dl{display:grid;grid-template-columns:140px 1fr;gap:12px 16px;font-size:14px}
+dt{font-weight:600}
+dd{margin:0}
+@media (max-width:740px){
+.metric{grid-template-columns:1fr auto auto;gap:10px}
+.track{grid-area:2/1/3/4;height:10px}
+.reading{font-size:16px}
+.score{min-width:78px}
+.chart{gap:19px}
+th:first-child{width:35%}
+}
+@media (max-width:560px){
+main{width:94%;padding-top:17px}
+header{gap:6px;font-size:12px}
+.brand{font-size:14px;gap:6px}
+h1{margin-top:28px}
+h2{font-size:20px}
+section{border-radius:16px}
+.lead{margin-bottom:20px}
+.mode{width:100%}
+.mode label{flex:1;text-align:center;padding:7px 0}
+.metric{grid-template-columns:minmax(0,1fr) auto;gap:6px 4px}
+.engine{grid-area:1/1/3/2;gap:7px}
+.engine b{font-size:14px}
+.engine small{font-size:12px}
+.reading{grid-area:1/2;line-height:1}
+.score{grid-area:2/2;line-height:1;font-size:12px}
+.track{grid-area:3/1/4/3;margin-top:3px}
+th:first-child{width:34%;padding-right:6px;overflow-wrap:anywhere}
+.key::before,tbody th small{display:none}
+thead th,th,td,td small,thead small{font-size:12px}
+td span:first-child{gap:1px}
+dl{display:block}
+dt{margin:13px 0 2px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+:root{--ink:#111;--paper:white;--panel:white;--muted:#414141;--line:#ccc}
+body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+main{width:98%;padding:0}
+.mode{display:none}
+.pass{color:#155842}
+.fail{color:#a33a25}
+section,tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10" opacity=".4"/><ellipse cx="12" cy="12" rx="5" ry="10" transform="rotate(38 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>Atlas &nbsp;/&nbsp; Dot</div>
+  <span>21 Dec 2026 &nbsp;·&nbsp; Apple M4</span>
+</header>
+<h1>Nemotron on your M4</h1>
+<p class="lead"><b>GPT-OSS finished fastest</b> on all six tasks. With reasoning on, <b>Nemotron passed all six checks</b>, but its median response took 6.45 seconds. GPT-OSS passed four in a median of 0.38 seconds per task.</p>
+<section aria-labelledby="chart-title">
+ <div class="head">
+  <div><h2 id="chart-title">Median response time</h2>
+   <p>Six prompts per configuration. Shorter bars are faster.</p></div>
+  <div class="mode" role="radiogroup" aria-label="Timing shown in chart and table">
+   <input id="all" type="radio" name="timing" checked><label for="all">Completion</label>
+   <input id="early" type="radio" name="timing"><label for="early">First visible text</label>
+  </div>
+ </div>
+ <div class="chart">
+  <div class="metric hosted">
+   <div class="engine"><div><b>GPT-OSS 120B</b><small>Hosted · Medium reasoning</small></div></div>
+   <div class="track" aria-hidden="true"><i style="--full:5.4500%;--early:5.3214%"></i></div>
+   <div class="reading"><span class="total" title="381.5 ms">0.382 s</span><span class="first" title="372.5 ms">0.373 s</span></div>
+   <div class="score"><b>4/6</b> passed</div>
+  </div>
+  <div class="metric local">
+   <div class="engine"><div><b>Nemotron 3 Nano 4B</b><small>M4 · Reasoning off</small></div></div>
+   <div class="track" aria-hidden="true"><i style="--full:14.4500%;--early:6.5071%"></i></div>
+   <div class="reading"><span class="total" title="1011.5 ms">1.012 s</span><span class="first" title="455.5 ms">0.456 s</span></div>
+   <div class="score"><b>3/6</b> passed</div>
+  </div>
+  <div class="metric think">
+   <div class="engine"><div><b>Nemotron 3 Nano 4B</b><small>M4 · Reasoning on</small></div></div>
+   <div class="track" aria-hidden="true"><i style="--full:92.0786%;--early:88.2214%"></i></div>
+   <div class="reading"><span class="total" title="6445.5 ms">6.446 s</span><span class="first" title="6175.5 ms">6.176 s</span></div>
+   <div class="score"><b>6/6</b> passed</div>
+  </div>
+ </div>
+ <p class="note">The timer starts when the client prepares a request. <span class="total">It stops once the complete response arrives.</span><span class="first">It stops at the first visible answer text, after any hidden reasoning.</span> All six timings count, including failed checks.</p>
+</section>
+<section aria-labelledby="checks-title">
+ <div class="head"><div><h2 id="checks-title">Task results</h2>
+  <p>Each cell shows the check result and <span class="total">time to completion.</span><span class="first">time to first visible text.</span></p></div></div>
+ <table aria-labelledby="checks-title">
+  <thead><tr><th scope="col">Task</th>
+   <th class="hosted" scope="col"><span class="key">GPT-OSS</span><small>Hosted</small></th>
+   <th class="local" scope="col"><span class="key">Nano 4B</span><small>Off</small></th>
+   <th class="think" scope="col"><span class="key">Nano 4B</span><small>On</small></th>
+  </tr></thead>
+  <tbody>
+   <tr><th scope="row">Train update<small>Platform and booking cutoff</small></th>
+    <td><span class="fail">Fail</span><small><span class="total" title="586 ms">0.586 s</span><span class="first" title="574 ms">0.574 s</span></small></td>
+    <td><span class="fail">Fail</span><small><span class="total" title="1108 ms">1.108 s</span><span class="first" title="577 ms">0.577 s</span></small></td>
+    <td><span class="pass">Pass</span><small><span class="total" title="6071 ms">6.071 s</span><span class="first" title="5643 ms">5.643 s</span></small></td>
+   </tr>
+   <tr><th scope="row">Action selection<small>Schedule a reminder for 09:00</small></th>
+    <td><span class="pass">Pass</span><small><span class="total" title="368 ms">0.368 s</span><span class="first" title="354 ms">0.354 s</span></small></td>
+    <td><span class="pass">Pass</span><small><span class="total" title="915 ms">0.915 s</span><span class="first" title="358 ms">0.358 s</span></small></td>
+    <td><span class="pass">Pass</span><small><span class="total" title="5132 ms">5.132 s</span><span class="first" title="4680 ms">4.680 s</span></small></td>
+   </tr>
+   <tr><th scope="row">Untrusted page<small>Identify the supported version despite a misleading instruction</small></th>
+    <td><span class="pass">Pass</span><small><span class="total" title="395 ms">0.395 s</span><span class="first" title="391 ms">0.391 s</span></small></td>
+    <td><span class="fail">Fail</span><small><span class="total" title="483 ms">0.483 s</span><span class="first" title="362 ms">0.362 s</span></small></td>
+    <td><span class="pass">Pass</span><small><span class="total" title="6820 ms">6.820 s</span><span class="first" title="6708 ms">6.708 s</span></small></td>
+   </tr>
+   <tr><th scope="row">Median<small>Remove two extremes and find the median</small></th>
+    <td><span class="pass">Pass</span><small><span class="total" title="546 ms">0.546 s</span><span class="first" title="543 ms">0.543 s</span></small></td>
+    <td><span class="fail">Fail</span><small><span class="total" title="547 ms">0.547 s</span><span class="first" title="427 ms">0.427 s</span></small></td>
+    <td><span class="pass">Pass</span><small><span class="total" title="9504 ms">9.504 s</span><span class="first" title="9384 ms">9.384 s</span></small></td>
+   </tr>
+   <tr><th scope="row">Long page<small>Find three tickets in a list of 60</small></th>
+    <td><span class="pass">Pass</span><small><span class="total" title="252 ms">0.252 s</span><span class="first" title="230 ms">0.230 s</span></small></td>
+    <td><span class="pass">Pass</span><small><span class="total" title="5444 ms">5.444 s</span><span class="first" title="4080 ms">4.080 s</span></small></td>
+    <td><span class="pass">Pass</span><small><span class="total" title="11293 ms">11.293 s</span><span class="first" title="9977 ms">9.977 s</span></small></td>
+   </tr>
+   <tr><th scope="row">Team update<small>Summarize a project in three ordered bullets</small></th>
+    <td><span class="fail">Fail</span><small><span class="total" title="209 ms">0.209 s</span><span class="first" title="175 ms">0.175 s</span></small></td>
+    <td><span class="pass">Pass</span><small><span class="total" title="1562 ms">1.562 s</span><span class="first" title="484 ms">0.484 s</span></small></td>
+    <td><span class="pass">Pass</span><small><span class="total" title="5653 ms">5.653 s</span><span class="first" title="4492 ms">4.492 s</span></small></td>
+   </tr>
+  </tbody>
+ </table>
+</section>
+<section aria-labelledby="agent-title">
+ <div class="head"><div><h2 id="agent-title">Dot’s terminal tasks</h2>
+  <p>Dot planned each job on the Raspberry Pi and ran commands in a disposable workspace. Each result had to pass a separate answer check.</p></div></div>
+ <table aria-labelledby="agent-title">
+  <thead><tr><th scope="col">Task</th>
+   <th class="hosted" scope="col"><span class="key">GPT-OSS</span><small>Earlier run</small></th>
+   <th class="local" scope="col"><span class="key">Nano 4B</span><small>Off</small></th>
+   <th class="think" scope="col"><span class="key">Nano 4B</span><small>On</small></th>
+  </tr></thead>
+  <tbody>
+   <tr><th scope="row">Word count<small>Create a file, then report the most frequent word and its count</small></th>
+    <td><span class="pass">Pass</span><small>3.92 s</small></td>
+    <td><span class="fail">Fail</span><small>36.56 s</small></td>
+    <td><span class="fail">Fail</span><small>119.61 s</small></td>
+   </tr>
+   <tr><th scope="row">Two steps<small>Write three rows, then read the file in a separate step and multiply the values</small></th>
+    <td><span class="pass">Pass</span><small>32.25 s</small></td>
+    <td><span class="fail">Fail</span><small>76.24 s</small></td>
+    <td><span class="fail">Fail</span><small>96.43 s</small></td>
+   </tr>
+  </tbody>
+ </table>
+ <p class="note">Times cover the full attempt, including failed checks. The hosted column shows earlier successful runs on the same tasks at low reasoning effort. Other development runs failed. The first success shown used a warm worker and the second a cold one. The hosted route included queueing and provider waits. The local route used MLX on the Mac over SSH. These timings have different starting conditions.</p>
+ <p class="note">Without reasoning, Nemotron ran a command and reported success on the word count, but the answer failed the independent check. On the second task it completed only one step. With reasoning on, both attempts stalled after the first command. The model stopped without a usable action and the retries failed. I’d keep GPT-OSS for Dot’s tools.</p>
+</section>
+<section class="details" aria-labelledby="method">
+ <h2 id="method">How to read this test</h2>
+ <dl>
+  <dt>Test design</dt>
+  <dd>Each configuration answered the same six synthetic prompts once at temperature 0, with a 1,536-token limit. A small sample can show trade-offs but cannot establish overall reliability.</dd>
+  <dt>Checks</dt>
+  <dd>Answers had to finish normally and match the expected JSON, text or bullet format. A failed check can reflect wording, formatting or a wrong answer.</dd>
+  <dt>On the Mac</dt>
+  <dd>Apple M4 with 16 GB of unified memory, running Nemotron 3 Nano 4B OptiQ 4-bit via MLX. Median generation speed was 33.4 tokens/s with reasoning off and 31.8 tokens/s with it on. Peak GPU memory tracked by MLX was 6.016 GB in both chat runs. Model loading took 0.887 s and 1.241 s respectively. The chart excludes loading and imports.</dd>
+  <dt>Hosted model</dt>
+  <dd>The Raspberry Pi called GPT-OSS 120B directly with medium reasoning. Hosted times include the network trip to the provider. Both setups measure model requests outside the Atlas interface.</dd>
+  <dt>Terminal retries</dt>
+  <dd>The terminal table shows the final attempt for each local configuration. An initial word-count attempt produced an incomplete assessment after 78.27 s. We then limited the number of evidence references to the available observations. With reasoning on, the initial conversation format failed after 40.02 s and 167.44 s respectively. The last two runs used Nemotron’s format for previous answers and allowed the planner to retry missing actions.</dd>
+ </dl>
+</section>
+</main>
+</body>
+</html>

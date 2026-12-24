@@ -1,0 +1,11 @@
+[Unit]
+Description=Dot agent private job queue
+
+[Socket]
+ListenStream=/run/atlas-dot-agent.sock
+SocketGroup=atlas-noca-client
+SocketMode=0660
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

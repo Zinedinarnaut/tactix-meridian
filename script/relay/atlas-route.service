@@ -1,0 +1,31 @@
+[Unit]
+Description=Atlas Relay public HTTPS exit
+Requires=atlas-route.socket
+After=atlas-route.socket
+
+[Service]
+DynamicUser=yes
+User=atlas-route-exit
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/atlas-route/egress.py
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+CapabilityBoundingSet=
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_INET AF_UNIX AF_NETLINK
+IPAddressDeny=0.0.0.0/8 10.0.0.0/8 100.64.0.0/10 127.0.0.0/8 169.254.0.0/16 172.16.0.0/12 192.0.0.0/24 192.0.2.0/24 192.88.99.0/24 192.168.0.0/16 198.18.0.0/15 198.51.100.0/24 203.0.113.0/24 224.0.0.0/3 ::/0
+IPAddressAllow=127.0.0.53/32
+MemoryMax=96M
+TasksMax=24
+LimitNOFILE=512

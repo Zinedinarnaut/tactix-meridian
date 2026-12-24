@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light dark;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: light-dark(#202329, #eef0f3);
+  background: light-dark(#edf0f4, #141619);
+}
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  box-sizing: border-box;
+}
+main {
+  width: min(100%, 27rem);
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+  box-sizing: border-box;
+  background: light-dark(#fff, #20242a);
+  border: 1px solid light-dark(#dce0e5, #363d46);
+  border-radius: 1.2rem;
+}
+.brand { color: light-dark(#47566c, #b4c3d7); font-weight: 650; margin: 0 0 1rem; }
+h1 { font-size: 1.65rem; line-height: 1.15; margin: 0; }
+#status { line-height: 1.55; margin: .9rem 0 0; color: light-dark(#465164, #bdc9d9); }
+#actions { margin-top: 1.5rem; }
+#actions:not([hidden]) { display: grid; gap: .65rem; }
+button {
+  min-height: 2.75rem;
+  padding: .65rem .95rem;
+  border: 1px solid transparent;
+  border-radius: .65rem;
+  background: light-dark(#1d3453, #dee9fb);
+  color: light-dark(#fff, #1b2a40);
+  font: inherit;
+  font-weight: 620;
+  cursor: pointer;
+}
+button.secondary {
+  background: transparent;
+  border-color: light-dark(#c9d1dd, #617083);
+  color: inherit;
+}
+button:focus-visible { outline: 2px solid light-dark(#245da7, #8bbafa); outline-offset: 3px; }
+button:disabled { opacity: .55; cursor: default; }

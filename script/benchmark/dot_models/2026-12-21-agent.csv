@@ -1,0 +1,10 @@
+source,configuration,task,passed,elapsed_ms,engine,requests,steps,commands,verified_commands,assessments,plan_calls,rate_limits
+earlier-warm,gpt-oss-120b-low,word_count,True,3917,succeeded,4,,1,,,,
+earlier-cold,gpt-oss-120b-low,two_steps,True,32254,succeeded,6,,2,,,,
+initial-schema,nemotron-4b-direct,word_count,False,78265,failed,4,1,1,1,0,1,0
+bounded,nemotron-4b-direct,word_count,False,36558,succeeded,4,1,1,1,1,1,0
+bounded,nemotron-4b-direct,two_steps,False,76241,failed,7,1,1,1,1,4,0
+plain-history,nemotron-4b-thinking,word_count,False,40017,failed,4,1,1,1,0,1,0
+plain-history,nemotron-4b-thinking,two_steps,False,167438,failed,6,1,1,1,0,3,0
+marked-history,nemotron-4b-thinking,word_count,False,119614,failed,6,1,1,1,0,4,0
+marked-history,nemotron-4b-thinking,two_steps,False,96431,failed,4,1,1,1,0,1,0

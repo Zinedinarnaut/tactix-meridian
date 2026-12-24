@@ -1,0 +1,4 @@
+{
+  "url": "https://api.tactix.engineering",
+  "updateFeedURL": "https://updates.example.invalid/v1/browser/updates/macos/appcast.xml"
+}

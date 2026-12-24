@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "enabled": true,
+  "listenAddress": "127.0.0.1:8791",
+  "publicOrigin": "https://accounts.example.invalid",
+  "dataServicesConfig": "/etc/atlas/runtime.json",
+  "allowRegistration": false,
+  "passkeysEnabled": true,
+  "syncKeyFile": "/etc/atlas/sync.key"
+}

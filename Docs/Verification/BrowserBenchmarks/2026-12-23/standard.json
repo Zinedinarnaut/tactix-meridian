@@ -1,0 +1,5635 @@
+{
+  "meta": {
+    "date": "23 December 2026",
+    "machine": "Apple M4 · 16 GB",
+    "os": "macOS 27.4",
+    "atlas": "0.49.1",
+    "chrome": "159.0.8154.113",
+    "cef": "156.0.8078.96",
+    "notes": [
+      "The separate graphics benchmark was absent during all accepted pairs. Normal background apps were left running.",
+      "Atlas used an optimized release build from the same source and the release Chromium bridge. The test copy uses a temporary in-memory key for encrypted records and has no account or update endpoint. Chrome used its installed release. Startup timings exclude personal Keychain prompts.",
+      "Each launch gets a fresh profile. Both browsers use the same macOS launch API with first-run and background networking switches, temporary Chromium key storage and scripted tab opening enabled. The operating system and its file cache stay warm. An existing Atlas session stayed open outside both test profiles.",
+      "Startup ends when a small local welcome page first paints. The browser then navigates to a separate gallery containing twelve generated PNG files, about 1.3 MB total. The HTML is always fetched from a local server. Three repeat navigations per launch reuse every image from cache. Asset timings are validated each time. Internet latency, DNS and remote sites are outside this test.",
+      "Each processing task uses two warmups and five measured samples per launch. Scripted scrolling covers 60 animation intervals on the same 900 × 432 CSS pixel surface at 2× scale.",
+      "Tab tests open four same-origin pages in succession and close them in reverse order. Returning measures from a scripted close to the previous visible page’s first animation callback. It does not time a mouse click or the end of a native tab animation.",
+      "Memory is the summed macOS physical footprint of each new browser process, its bundled XPC service where present, and their descendants. Up to three samples are collected about 1.6 seconds after one and five gallery tabs load. Five same-site tabs can share a renderer. Memory can change with extensions, unrelated sites and longer use."
+    ],
+    "condition": "standard"
+  },
+  "runs": [
+    {
+      "browser": "Atlas",
+      "pair": 1,
+      "metrics": {
+        "startup_ms": 623.6431,
+        "fresh_load_ms": 22,
+        "fresh_fcp_ms": 36,
+        "cached_load_ms": 11.3,
+        "cached_fcp_ms": 24,
+        "js_ms": 15.6,
+        "json_ms": 4.5,
+        "dom_ms": 27.4,
+        "canvas_ms": 3.7,
+        "scroll_p95_ms": 17.7,
+        "scroll_frames": 60,
+        "scroll_slow_pct": 0,
+        "memory_1_mib": 450.0863,
+        "memory_5_mib": 865.0396,
+        "tab_open_ms": 35.5,
+        "tab_return_ms": 15.0
+      },
+      "env": {
+        "width": 1380,
+        "height": 785,
+        "scale": 2,
+        "visible": true,
+        "focus": true,
+        "windowWidth": 1380,
+        "windowHeight": 785,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+      },
+      "launch_epoch_ms": 1797976678521.457,
+      "events": [
+        {
+          "action": "start",
+          "phase": "start",
+          "depth": 0,
+          "epoch": 1797976679053.1,
+          "fcp": 92,
+          "load": 82.70000000018626,
+          "ttfb": 18.40000000037253,
+          "lastImage": null,
+          "images": 0,
+          "bytes": 0,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "fresh",
+          "phase": "fresh",
+          "depth": 0,
+          "epoch": 1797976680549.2,
+          "fcp": 36,
+          "load": 22,
+          "ttfb": 3.2999999998137355,
+          "firstImage": 6.7999999998137355,
+          "lastImage": 16.700000000186265,
+          "images": 12,
+          "bytes": 1302540,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "memory1",
+          "phase": "fresh",
+          "depth": 0,
+          "samples": [
+            {
+              "mib": 450.13321685791016,
+              "count": 7
+            },
+            {
+              "mib": 450.08634185791016,
+              "count": 7
+            },
+            {
+              "mib": 434.74261474609375,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976682741.7,
+          "fcp": 24,
+          "load": 12.899999999906868,
+          "ttfb": 3.7000000001862645,
+          "firstImage": 9.399999999906868,
+          "lastImage": 9.700000000186265,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976682986.4,
+          "fcp": 24,
+          "load": 10.700000000186265,
+          "ttfb": 2.8000000002793968,
+          "firstImage": 7.900000000372529,
+          "lastImage": 7.900000000372529,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976683228.1,
+          "fcp": 24,
+          "load": 11.300000000279397,
+          "ttfb": 3.7000000001862645,
+          "firstImage": 8.300000000279397,
+          "lastImage": 8.5,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "workload",
+          "phase": "cached",
+          "depth": 0,
+          "workload": {
+            "js_ms": 15.600000000093132,
+            "json_ms": 4.5,
+            "dom_ms": 27.399999999906868,
+            "canvas_ms": 3.7000000001862645,
+            "scroll_p95_ms": 17.700000000186265,
+            "scroll_frames": 60,
+            "scroll_slow_pct": 0
+          },
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 1,
+          "epoch": 1797976685748.1,
+          "fcp": 20,
+          "load": 7.5,
+          "ttfb": 3.7000000001862645,
+          "firstImage": 6.2000000001862645,
+          "lastImage": 6.2000000001862645,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 32.800048828125
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 2,
+          "epoch": 1797976686088.1,
+          "fcp": 24,
+          "load": 7,
+          "ttfb": 3.6000000000931323,
+          "firstImage": 6.100000000093132,
+          "lastImage": 6.2000000001862645,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 36
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 3,
+          "epoch": 1797976686426.6,
+          "fcp": 24,
+          "load": 6.899999999906868,
+          "ttfb": 3.3999999999068677,
+          "firstImage": 6,
+          "lastImage": 6,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 36.39990234375
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 4,
+          "epoch": 1797976686763,
+          "fcp": 24,
+          "load": 8.200000000186265,
+          "ttfb": 3.7000000001862645,
+          "firstImage": 6.600000000093132,
+          "lastImage": 6.800000000279397,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 35
+        },
+        {
+          "action": "memory5",
+          "phase": "child",
+          "depth": 4,
+          "samples": [
+            {
+              "mib": 865.0396270751953,
+              "count": 7
+            },
+            {
+              "mib": 865.0396270751953,
+              "count": 7
+            },
+            {
+              "mib": 864.8990020751953,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 3,
+          "ms": 19.7001953125,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 2,
+          "ms": 13.900146484375,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 1,
+          "ms": 12.5,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "cached",
+          "depth": 0,
+          "ms": 16.099853515625,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "done",
+          "phase": "cached",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "browser": "Chrome",
+      "pair": 1,
+      "metrics": {
+        "startup_ms": 569.6931,
+        "fresh_load_ms": 22.5,
+        "fresh_fcp_ms": 48,
+        "cached_load_ms": 13,
+        "cached_fcp_ms": 40,
+        "js_ms": 15.2,
+        "json_ms": 3.8,
+        "dom_ms": 10,
+        "canvas_ms": 1.6,
+        "scroll_p95_ms": 9.2,
+        "scroll_frames": 60,
+        "scroll_slow_pct": 0,
+        "memory_1_mib": 306.0512,
+        "memory_5_mib": 504.6529,
+        "tab_open_ms": 59.6499,
+        "tab_return_ms": 4.0001
+      },
+      "env": {
+        "width": 1380,
+        "height": 785,
+        "scale": 2,
+        "visible": true,
+        "focus": false,
+        "windowWidth": 1380,
+        "windowHeight": 872,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+      },
+      "launch_epoch_ms": 1797976690635.307,
+      "events": [
+        {
+          "action": "start",
+          "phase": "start",
+          "depth": 0,
+          "epoch": 1797976691101,
+          "fcp": 104,
+          "load": 90.39999999990687,
+          "ttfb": 67,
+          "lastImage": null,
+          "images": 0,
+          "bytes": 0,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "fresh",
+          "phase": "fresh",
+          "depth": 0,
+          "epoch": 1797976692600.1,
+          "fcp": 48,
+          "load": 22.5,
+          "ttfb": 5.100000000093132,
+          "firstImage": 8.5,
+          "lastImage": 18.600000000093132,
+          "images": 12,
+          "bytes": 1302540,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "memory1",
+          "phase": "fresh",
+          "depth": 0,
+          "samples": [
+            {
+              "mib": 306.3870620727539,
+              "count": 10
+            },
+            {
+              "mib": 305.7152557373047,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976694733.5,
+          "fcp": 40,
+          "load": 12.5,
+          "ttfb": 6.300000000279397,
+          "firstImage": 10.600000000093132,
+          "lastImage": 10.800000000279397,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976694973.1,
+          "fcp": 40,
+          "load": 14.399999999906868,
+          "ttfb": 7,
+          "firstImage": 11.600000000093132,
+          "lastImage": 11.700000000186265,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976695214.1,
+          "fcp": 40,
+          "load": 13,
+          "ttfb": 6.100000000093132,
+          "firstImage": 9.799999999813735,
+          "lastImage": 10,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "workload",
+          "phase": "cached",
+          "depth": 0,
+          "workload": {
+            "js_ms": 15.199999999720603,
+            "json_ms": 3.7999999998137355,
+            "dom_ms": 10,
+            "canvas_ms": 1.6000000000931323,
+            "scroll_p95_ms": 9.200000000186265,
+            "scroll_frames": 60,
+            "scroll_slow_pct": 0
+          },
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 1,
+          "epoch": 1797976696863.6,
+          "fcp": 72,
+          "load": 44.60000000009313,
+          "ttfb": 35.89999999990687,
+          "firstImage": 38.5,
+          "lastImage": 38.60000000009313,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 93.89990234375
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 2,
+          "epoch": 1797976697228.8,
+          "fcp": 24,
+          "load": 7.600000000093132,
+          "ttfb": 2.8999999999068677,
+          "firstImage": 5.5,
+          "lastImage": 5.600000000093132,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 31.199951171875
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 3,
+          "epoch": 1797976697567,
+          "fcp": 52,
+          "load": 21.399999999906868,
+          "ttfb": 16,
+          "firstImage": 18.800000000279397,
+          "lastImage": 18.800000000279397,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 68.199951171875
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 4,
+          "epoch": 1797976697917.7,
+          "fcp": 36,
+          "load": 12.699999999720603,
+          "ttfb": 6.100000000093132,
+          "firstImage": 9.199999999720603,
+          "lastImage": 9.399999999906868,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 51.099853515625
+        },
+        {
+          "action": "memory5",
+          "phase": "child",
+          "depth": 4,
+          "samples": [
+            {
+              "mib": 570.3091888427734,
+              "count": 10
+            },
+            {
+              "mib": 504.65291595458984,
+              "count": 10
+            },
+            {
+              "mib": 504.65291595458984,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 3,
+          "ms": 5.800048828125,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 2,
+          "ms": 2.400146484375,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 1,
+          "ms": 4.900146484375,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "cached",
+          "depth": 0,
+          "ms": 3.10009765625,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "done",
+          "phase": "cached",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "browser": "Chrome",
+      "pair": 2,
+      "metrics": {
+        "startup_ms": 544.0781,
+        "fresh_load_ms": 21.3,
+        "fresh_fcp_ms": 48,
+        "cached_load_ms": 13,
+        "cached_fcp_ms": 40,
+        "js_ms": 15.5,
+        "json_ms": 3.9,
+        "dom_ms": 9.7,
+        "canvas_ms": 3.7,
+        "scroll_p95_ms": 9.1,
+        "scroll_frames": 60,
+        "scroll_slow_pct": 0,
+        "memory_1_mib": 312.6295,
+        "memory_5_mib": 492.5906,
+        "tab_open_ms": 51.9,
+        "tab_return_ms": 7.95
+      },
+      "env": {
+        "width": 1380,
+        "height": 785,
+        "scale": 2,
+        "visible": true,
+        "focus": false,
+        "windowWidth": 1380,
+        "windowHeight": 872,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+      },
+      "launch_epoch_ms": 1797976701634.1218,
+      "events": [
+        {
+          "action": "start",
+          "phase": "start",
+          "depth": 0,
+          "epoch": 1797976702074.2,
+          "fcp": 104,
+          "load": 83.1999999997206,
+          "ttfb": 65,
+          "lastImage": null,
+          "images": 0,
+          "bytes": 0,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "fresh",
+          "phase": "fresh",
+          "depth": 0,
+          "epoch": 1797976703563.1,
+          "fcp": 48,
+          "load": 21.299999999813735,
+          "ttfb": 4.699999999720603,
+          "firstImage": 8.699999999720603,
+          "lastImage": 19.299999999813735,
+          "images": 12,
+          "bytes": 1302540,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "memory1",
+          "phase": "fresh",
+          "depth": 0,
+          "samples": [
+            {
+              "mib": 312.91856384277344,
+              "count": 10
+            },
+            {
+              "mib": 312.34046173095703,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976705738.9,
+          "fcp": 36,
+          "load": 12.300000000279397,
+          "ttfb": 5.300000000279397,
+          "firstImage": 10.5,
+          "lastImage": 10.800000000279397,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976705976.8,
+          "fcp": 40,
+          "load": 13,
+          "ttfb": 4.899999999906868,
+          "firstImage": 9.799999999813735,
+          "lastImage": 9.899999999906868,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976706217.4,
+          "fcp": 40,
+          "load": 13,
+          "ttfb": 6.100000000093132,
+          "firstImage": 9.700000000186265,
+          "lastImage": 10,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "workload",
+          "phase": "cached",
+          "depth": 0,
+          "workload": {
+            "js_ms": 15.5,
+            "json_ms": 3.900000000372529,
+            "dom_ms": 9.700000000186265,
+            "canvas_ms": 3.7000000001862645,
+            "scroll_p95_ms": 9.100000000093132,
+            "scroll_frames": 60,
+            "scroll_slow_pct": 0
+          },
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 1,
+          "epoch": 1797976707864.6,
+          "fcp": 60,
+          "load": 38.299999999813735,
+          "ttfb": 33.299999999813735,
+          "firstImage": 35.299999999813735,
+          "lastImage": 35.39999999990687,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 75.7001953125
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 2,
+          "epoch": 1797976708225,
+          "fcp": 40,
+          "load": 10.299999999813735,
+          "ttfb": 4.2999999998137355,
+          "firstImage": 9.5,
+          "lastImage": 9.5,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 48
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 3,
+          "epoch": 1797976708561.7,
+          "fcp": 36,
+          "load": 6.7999999998137355,
+          "ttfb": 3.6000000000931323,
+          "firstImage": 5.899999999906868,
+          "lastImage": 6,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 47.300048828125
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 4,
+          "epoch": 1797976708894.6,
+          "fcp": 44,
+          "load": 8.100000000093132,
+          "ttfb": 4.899999999906868,
+          "firstImage": 6.899999999906868,
+          "lastImage": 7.100000000093132,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 55.800048828125
+        },
+        {
+          "action": "memory5",
+          "phase": "child",
+          "depth": 4,
+          "samples": [
+            {
+              "mib": 510.37194061279297,
+              "count": 10
+            },
+            {
+              "mib": 492.5906448364258,
+              "count": 10
+            },
+            {
+              "mib": 492.5906448364258,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 3,
+          "ms": 12.699951171875,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 2,
+          "ms": 6.300048828125,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 1,
+          "ms": 6.900146484375,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "cached",
+          "depth": 0,
+          "ms": 8.999755859375,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "done",
+          "phase": "cached",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "browser": "Atlas",
+      "pair": 2,
+      "metrics": {
+        "startup_ms": 1175.8992,
+        "fresh_load_ms": 24,
+        "fresh_fcp_ms": 224,
+        "cached_load_ms": 14.2,
+        "cached_fcp_ms": 28,
+        "js_ms": 15,
+        "json_ms": 4.6,
+        "dom_ms": 17,
+        "canvas_ms": 7.2,
+        "scroll_p95_ms": 19.8,
+        "scroll_frames": 60,
+        "scroll_slow_pct": 0,
+        "memory_1_mib": 397.3051,
+        "memory_5_mib": 850.8365,
+        "tab_open_ms": 34.7001,
+        "tab_return_ms": 11.25
+      },
+      "env": {
+        "width": 1380,
+        "height": 785,
+        "scale": 2,
+        "visible": true,
+        "focus": true,
+        "windowWidth": 1380,
+        "windowHeight": 785,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+      },
+      "launch_epoch_ms": 1797976712625.901,
+      "events": [
+        {
+          "action": "start",
+          "phase": "start",
+          "depth": 0,
+          "epoch": 1797976713677.8,
+          "fcp": 124,
+          "load": 122.70000000018626,
+          "ttfb": 19.5,
+          "lastImage": null,
+          "images": 0,
+          "bytes": 0,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "fresh",
+          "phase": "fresh",
+          "depth": 0,
+          "epoch": 1797976715211.6,
+          "fcp": 224,
+          "load": 24,
+          "ttfb": 5.600000000093132,
+          "firstImage": 11,
+          "lastImage": 22.600000000093132,
+          "images": 12,
+          "bytes": 1302540,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "memory1",
+          "phase": "fresh",
+          "depth": 0,
+          "samples": [
+            {
+              "mib": 402.14884185791016,
+              "count": 7
+            },
+            {
+              "mib": 397.30511474609375,
+              "count": 7
+            },
+            {
+              "mib": 397.30511474609375,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976717496.4,
+          "fcp": 28,
+          "load": 15.399999999906868,
+          "ttfb": 5.100000000093132,
+          "firstImage": 11.600000000093132,
+          "lastImage": 11.899999999906868,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976717745.9,
+          "fcp": 28,
+          "load": 14.200000000186265,
+          "ttfb": 5.7000000001862645,
+          "firstImage": 10.700000000186265,
+          "lastImage": 10.900000000372529,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976717992.5,
+          "fcp": 24,
+          "load": 14,
+          "ttfb": 4.5,
+          "firstImage": 10,
+          "lastImage": 10.299999999813735,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "workload",
+          "phase": "cached",
+          "depth": 0,
+          "workload": {
+            "js_ms": 15,
+            "json_ms": 4.600000000093132,
+            "dom_ms": 17,
+            "canvas_ms": 7.199999999720603,
+            "scroll_p95_ms": 19.799999999813735,
+            "scroll_frames": 60,
+            "scroll_slow_pct": 0
+          },
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 1,
+          "epoch": 1797976721180.4,
+          "fcp": 28,
+          "load": 12.200000000186265,
+          "ttfb": 7.800000000279397,
+          "firstImage": 10.200000000186265,
+          "lastImage": 10.300000000279397,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 824.39990234375
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 2,
+          "epoch": 1797976721526.9,
+          "fcp": 24,
+          "load": 7.2000000001862645,
+          "ttfb": 3.2000000001862645,
+          "firstImage": 5.5,
+          "lastImage": 5.7000000001862645,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 35.300048828125
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 3,
+          "epoch": 1797976721858,
+          "fcp": 24,
+          "load": 5.100000000093132,
+          "ttfb": 2.6000000000931323,
+          "firstImage": 4.2000000001862645,
+          "lastImage": 4.300000000279397,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 34.10009765625
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 4,
+          "epoch": 1797976722193.4,
+          "fcp": 24,
+          "load": 5.300000000279397,
+          "ttfb": 2.3999999999068677,
+          "firstImage": 4.300000000279397,
+          "lastImage": 4.300000000279397,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 33.89990234375
+        },
+        {
+          "action": "memory5",
+          "phase": "child",
+          "depth": 4,
+          "samples": [
+            {
+              "mib": 850.8365478515625,
+              "count": 7
+            },
+            {
+              "mib": 850.8365478515625,
+              "count": 7
+            },
+            {
+              "mib": 846.9615478515625,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 3,
+          "ms": 22.000244140625,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 2,
+          "ms": 10.89990234375,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 1,
+          "ms": 11.60009765625,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "cached",
+          "depth": 0,
+          "ms": 9.80029296875,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "done",
+          "phase": "cached",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "browser": "Atlas",
+      "pair": 3,
+      "metrics": {
+        "startup_ms": 659.6968,
+        "fresh_load_ms": 25.4,
+        "fresh_fcp_ms": 40,
+        "cached_load_ms": 11,
+        "cached_fcp_ms": 24,
+        "js_ms": 15.4,
+        "json_ms": 4.3,
+        "dom_ms": 18.9,
+        "canvas_ms": 2,
+        "scroll_p95_ms": 19,
+        "scroll_frames": 60,
+        "scroll_slow_pct": 0,
+        "memory_1_mib": 455.1799,
+        "memory_5_mib": 847.602,
+        "tab_open_ms": 33.8,
+        "tab_return_ms": 12.75
+      },
+      "env": {
+        "width": 1380,
+        "height": 785,
+        "scale": 2,
+        "visible": true,
+        "focus": true,
+        "windowWidth": 1380,
+        "windowHeight": 785,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+      },
+      "launch_epoch_ms": 1797976726040.6033,
+      "events": [
+        {
+          "action": "start",
+          "phase": "start",
+          "depth": 0,
+          "epoch": 1797976726604.3,
+          "fcp": 96,
+          "load": 83.8000000002794,
+          "ttfb": 24.200000000186265,
+          "lastImage": null,
+          "images": 0,
+          "bytes": 0,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "fresh",
+          "phase": "fresh",
+          "depth": 0,
+          "epoch": 1797976728100.7,
+          "fcp": 40,
+          "load": 25.40000000037253,
+          "ttfb": 3.1000000000931323,
+          "firstImage": 9.200000000186265,
+          "lastImage": 19.600000000093132,
+          "images": 12,
+          "bytes": 1302540,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "memory1",
+          "phase": "fresh",
+          "depth": 0,
+          "samples": [
+            {
+              "mib": 471.43054962158203,
+              "count": 8
+            },
+            {
+              "mib": 455.179931640625,
+              "count": 7
+            },
+            {
+              "mib": 450.2580795288086,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976730232.6,
+          "fcp": 24,
+          "load": 10.600000000093132,
+          "ttfb": 3,
+          "firstImage": 7.399999999906868,
+          "lastImage": 7.600000000093132,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976730477.8,
+          "fcp": 24,
+          "load": 11.399999999906868,
+          "ttfb": 4,
+          "firstImage": 8.5,
+          "lastImage": 8.800000000279397,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976730720.3,
+          "fcp": 24,
+          "load": 11,
+          "ttfb": 3.8000000002793968,
+          "firstImage": 8.100000000093132,
+          "lastImage": 8.300000000279397,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "workload",
+          "phase": "cached",
+          "depth": 0,
+          "workload": {
+            "js_ms": 15.400000000372529,
+            "json_ms": 4.2999999998137355,
+            "dom_ms": 18.899999999906868,
+            "canvas_ms": 2,
+            "scroll_p95_ms": 19,
+            "scroll_frames": 60,
+            "scroll_slow_pct": 0
+          },
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 1,
+          "epoch": 1797976733106.9,
+          "fcp": 24,
+          "load": 8.299999999813735,
+          "ttfb": 3.6000000000931323,
+          "firstImage": 6.7000000001862645,
+          "lastImage": 7,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 35.699951171875
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 2,
+          "epoch": 1797976733444.1,
+          "fcp": 20,
+          "load": 5.699999999720603,
+          "ttfb": 2.5,
+          "firstImage": 4.600000000093132,
+          "lastImage": 4.699999999720603,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 29.400146484375
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 3,
+          "epoch": 1797976733772.5,
+          "fcp": 24,
+          "load": 5.699999999720603,
+          "ttfb": 2.8999999999068677,
+          "firstImage": 4.600000000093132,
+          "lastImage": 4.7999999998137355,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 34
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 4,
+          "epoch": 1797976734102.1,
+          "fcp": 24,
+          "load": 5.2999999998137355,
+          "ttfb": 2.2999999998137355,
+          "firstImage": 3.8999999999068677,
+          "lastImage": 4,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 33.60009765625
+        },
+        {
+          "action": "memory5",
+          "phase": "child",
+          "depth": 4,
+          "samples": [
+            {
+              "mib": 897.6020355224609,
+              "count": 7
+            },
+            {
+              "mib": 847.6020355224609,
+              "count": 7
+            },
+            {
+              "mib": 847.6020355224609,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 3,
+          "ms": 24.800048828125,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 2,
+          "ms": 10.300048828125,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 1,
+          "ms": 13.39990234375,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "cached",
+          "depth": 0,
+          "ms": 12.10009765625,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "done",
+          "phase": "cached",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "browser": "Chrome",
+      "pair": 3,
+      "metrics": {
+        "startup_ms": 849.9092,
+        "fresh_load_ms": 22.8,
+        "fresh_fcp_ms": 48,
+        "cached_load_ms": 13.8,
+        "cached_fcp_ms": 40,
+        "js_ms": 15,
+        "json_ms": 3.9,
+        "dom_ms": 11.8,
+        "canvas_ms": 3.2,
+        "scroll_p95_ms": 8.5,
+        "scroll_frames": 60,
+        "scroll_slow_pct": 0,
+        "memory_1_mib": 306.4028,
+        "memory_5_mib": 498.778,
+        "tab_open_ms": 41.1499,
+        "tab_return_ms": 6.6
+      },
+      "env": {
+        "width": 1380,
+        "height": 785,
+        "scale": 2,
+        "visible": true,
+        "focus": true,
+        "windowWidth": 1380,
+        "windowHeight": 872,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+      },
+      "launch_epoch_ms": 1797976737983.691,
+      "events": [
+        {
+          "action": "start",
+          "phase": "start",
+          "depth": 0,
+          "epoch": 1797976738705.6,
+          "fcp": 128,
+          "load": 111.39999999990687,
+          "ttfb": 85.89999999990687,
+          "lastImage": null,
+          "images": 0,
+          "bytes": 0,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "fresh",
+          "phase": "fresh",
+          "depth": 0,
+          "epoch": 1797976740226.5,
+          "fcp": 48,
+          "load": 22.799999999813735,
+          "ttfb": 5.199999999720603,
+          "firstImage": 8.699999999720603,
+          "lastImage": 18.199999999720603,
+          "images": 12,
+          "bytes": 1302540,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "memory1",
+          "phase": "fresh",
+          "depth": 0,
+          "samples": [
+            {
+              "mib": 306.8402328491211,
+              "count": 10
+            },
+            {
+              "mib": 305.9652786254883,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976742388.4,
+          "fcp": 36,
+          "load": 13.800000000279397,
+          "ttfb": 6.2000000001862645,
+          "firstImage": 11.899999999906868,
+          "lastImage": 12,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976742629.3,
+          "fcp": 40,
+          "load": 14.300000000279397,
+          "ttfb": 6.2000000001862645,
+          "firstImage": 11.5,
+          "lastImage": 11.800000000279397,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976742869.4,
+          "fcp": 40,
+          "load": 13.799999999813735,
+          "ttfb": 6.7999999998137355,
+          "firstImage": 10.899999999906868,
+          "lastImage": 11.100000000093132,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "workload",
+          "phase": "cached",
+          "depth": 0,
+          "workload": {
+            "js_ms": 15,
+            "json_ms": 3.8999999999068677,
+            "dom_ms": 11.799999999813735,
+            "canvas_ms": 3.1999999997206032,
+            "scroll_p95_ms": 8.5,
+            "scroll_frames": 60,
+            "scroll_slow_pct": 0
+          },
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 1,
+          "epoch": 1797976744513.1,
+          "fcp": 28,
+          "load": 8.199999999720603,
+          "ttfb": 4.099999999627471,
+          "firstImage": 6.2999999998137355,
+          "lastImage": 6.2999999998137355,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 47.30029296875
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 2,
+          "epoch": 1797976744847.4,
+          "fcp": 28,
+          "load": 7,
+          "ttfb": 3.5,
+          "firstImage": 5.2000000001862645,
+          "lastImage": 5.2000000001862645,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 39.599853515625
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 3,
+          "epoch": 1797976745180,
+          "fcp": 28,
+          "load": 6.2999999998137355,
+          "ttfb": 2.8999999999068677,
+          "firstImage": 4.899999999906868,
+          "lastImage": 5,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 38.10009765625
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 4,
+          "epoch": 1797976745512.7,
+          "fcp": 32,
+          "load": 6.600000000093132,
+          "ttfb": 3.1000000000931323,
+          "firstImage": 5,
+          "lastImage": 5.2000000001862645,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 42.699951171875
+        },
+        {
+          "action": "memory5",
+          "phase": "child",
+          "depth": 4,
+          "samples": [
+            {
+              "mib": 517.7155075073242,
+              "count": 10
+            },
+            {
+              "mib": 498.7779846191406,
+              "count": 10
+            },
+            {
+              "mib": 498.7311096191406,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 3,
+          "ms": 10.300048828125,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 2,
+          "ms": 5,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 1,
+          "ms": 4.400146484375,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "returned",
+          "phase": "cached",
+          "depth": 0,
+          "ms": 8.199951171875,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "done",
+          "phase": "cached",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "browser": "Chrome",
+      "pair": 4,
+      "metrics": {
+        "startup_ms": 565.2581,
+        "fresh_load_ms": 24.2,
+        "fresh_fcp_ms": 52,
+        "cached_load_ms": 11.5,
+        "cached_fcp_ms": 36,
+        "js_ms": 15.5,
+        "json_ms": 4,
+        "dom_ms": 10.3,
+        "canvas_ms": 1.5,
+        "scroll_p95_ms": 9,
+        "scroll_frames": 60,
+        "scroll_slow_pct": 0,
+        "memory_1_mib": 312.0748,
+        "memory_5_mib": 506.4813,
+        "tab_open_ms": 39.5499,
+        "tab_return_ms": 7.5001
+      },
+      "env": {
+        "width": 1380,
+        "height": 785,
+        "scale": 2,
+        "visible": true,
+        "focus": true,
+        "windowWidth": 1380,
+        "windowHeight": 872,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+      },
+      "launch_epoch_ms": 1797976749293.742,
+      "events": [
+        {
+          "action": "start",
+          "phase": "start",
+          "depth": 0,
+          "epoch": 1797976749759,
+          "fcp": 100,
+          "load": 83.1999999997206,
+          "ttfb": 62.59999999962747,
+          "lastImage": null,
+          "images": 0,
+          "bytes": 0,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "fresh",
+          "phase": "fresh",
+          "depth": 0,
+          "epoch": 1797976751247.8,
+          "fcp": 52,
+          "load": 24.200000000186265,
+          "ttfb": 5.899999999906868,
+          "firstImage": 9.899999999906868,
+          "lastImage": 21.700000000186265,
+          "images": 12,
+          "bytes": 1302540,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "memory1",
+          "phase": "fresh",
+          "depth": 0,
+          "samples": [
+            {
+              "mib": 312.32481384277344,
+              "count": 10
+            },
+            {
+              "mib": 311.8248596191406,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976753397.3,
+          "fcp": 36,
+          "load": 11.5,
+          "ttfb": 4.2000000001862645,
+          "firstImage": 8.800000000279397,
+          "lastImage": 9,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976753634.1,
+          "fcp": 32,
+          "load": 9.400000000372529,
+          "ttfb": 3.8000000002793968,
+          "firstImage": 6.800000000279397,
+          "lastImage": 7,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976753869.8,
+          "fcp": 44,
+          "load": 11.799999999813735,
+          "ttfb": 5,
+          "firstImage": 8.899999999906868,
+          "lastImage": 9.100000000093132,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "workload",
+          "phase": "cached",
+          "depth": 0,
+          "workload": {
+            "js_ms": 15.5,
+            "json_ms": 4,
+            "dom_ms": 10.299999999813735,
+            "canvas_ms": 1.5,
+            "scroll_p95_ms": 9,
+            "scroll_frames": 60,
+            "scroll_slow_pct": 0
+          },
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 1,
+          "epoch": 1797976755492.9,
+          "fcp": 28,
+          "load": 8.399999999906868,
+          "ttfb": 4.7000000001862645,
+          "firstImage": 6.899999999906868,
+          "lastImage": 7,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 39.699951171875
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 2,
+          "epoch": 1797976755827,
+          "fcp": 44,
+          "load": 7.2999999998137355,
+          "ttfb": 4,
+          "firstImage": 6.199999999720603,
+          "lastImage": 6.2999999998137355,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 54.7001953125
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 3,
+          "epoch": 1797976756158.8,
+          "fcp": 28,
+          "load": 7.2999999998137355,
+          "ttfb": 3.7000000001862645,
+          "firstImage": 5.7999999998137355,
+          "lastImage": 5.899999999906868,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 38.400146484375
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 4,
+          "epoch": 1797976756492.8,
+          "fcp": 28,
+          "load": 5.7000000001862645,
+          "ttfb": 2.8000000002793968,
+          "firstImage": 4.5,
+          "lastImage": 4.5,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 39.39990234375
+        },
+        {
+          "action": "memory5",
+          "phase": "child",
+          "depth": 4,
+          "samples": [
+            {
+              "mib": 506.4812927246094,
+              "count": 10
+            },
+            {
+              "mib": 506.4812927246094,
+              "count": 10
+            },
+            {
+              "mib": 489.0750198364258,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 3,
+          "ms": 15.60009765625,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 2,
+          "ms": 3.39990234375,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 1,
+          "ms": 7.89990234375,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "returned",
+          "phase": "cached",
+          "depth": 0,
+          "ms": 7.100341796875,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "done",
+          "phase": "cached",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "browser": "Atlas",
+      "pair": 4,
+      "metrics": {
+        "startup_ms": 777.5559,
+        "fresh_load_ms": 25.9,
+        "fresh_fcp_ms": 44,
+        "cached_load_ms": 11.2,
+        "cached_fcp_ms": 24,
+        "js_ms": 15.2,
+        "json_ms": 4.2,
+        "dom_ms": 17.8,
+        "canvas_ms": 1.5,
+        "scroll_p95_ms": 18.7,
+        "scroll_frames": 60,
+        "scroll_slow_pct": 0,
+        "memory_1_mib": 453.8205,
+        "memory_5_mib": 898.4301,
+        "tab_open_ms": 34.0001,
+        "tab_return_ms": 16.8501
+      },
+      "env": {
+        "width": 1380,
+        "height": 785,
+        "scale": 2,
+        "visible": true,
+        "focus": true,
+        "windowWidth": 1380,
+        "windowHeight": 785,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+      },
+      "launch_epoch_ms": 1797976760246.144,
+      "events": [
+        {
+          "action": "start",
+          "phase": "start",
+          "depth": 0,
+          "epoch": 1797976760951.7,
+          "fcp": 72,
+          "load": 59.8000000002794,
+          "ttfb": 9.399999999906868,
+          "lastImage": null,
+          "images": 0,
+          "bytes": 0,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "fresh",
+          "phase": "fresh",
+          "depth": 0,
+          "epoch": 1797976762422.3,
+          "fcp": 44,
+          "load": 25.899999999906868,
+          "ttfb": 4.2000000001862645,
+          "firstImage": 9.399999999906868,
+          "lastImage": 18.899999999906868,
+          "images": 12,
+          "bytes": 1302540,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "memory1",
+          "phase": "fresh",
+          "depth": 0,
+          "samples": [
+            {
+              "mib": 453.9299087524414,
+              "count": 7
+            },
+            {
+              "mib": 453.8205337524414,
+              "count": 7
+            },
+            {
+              "mib": 448.773681640625,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976764551,
+          "fcp": 24,
+          "load": 10,
+          "ttfb": 2.6999999997206032,
+          "firstImage": 6.699999999720603,
+          "lastImage": 6.899999999906868,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976764787.9,
+          "fcp": 24,
+          "load": 11.199999999720603,
+          "ttfb": 3.1999999997206032,
+          "firstImage": 8.299999999813735,
+          "lastImage": 8.5,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976765024,
+          "fcp": 24,
+          "load": 12.899999999906868,
+          "ttfb": 4.5,
+          "firstImage": 9.5,
+          "lastImage": 9.699999999720603,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "workload",
+          "phase": "cached",
+          "depth": 0,
+          "workload": {
+            "js_ms": 15.199999999720603,
+            "json_ms": 4.199999999720603,
+            "dom_ms": 17.800000000279397,
+            "canvas_ms": 1.5,
+            "scroll_p95_ms": 18.700000000186265,
+            "scroll_frames": 60,
+            "scroll_slow_pct": 0
+          },
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 1,
+          "epoch": 1797976767408.4,
+          "fcp": 24,
+          "load": 8.100000000093132,
+          "ttfb": 4.399999999906868,
+          "firstImage": 6.699999999720603,
+          "lastImage": 6.7999999998137355,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 36.5
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 2,
+          "epoch": 1797976767743.2,
+          "fcp": 24,
+          "load": 5.5,
+          "ttfb": 2.5,
+          "firstImage": 4.5,
+          "lastImage": 4.600000000093132,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 33.400146484375
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 3,
+          "epoch": 1797976768077.1,
+          "fcp": 24,
+          "load": 5.400000000372529,
+          "ttfb": 2.900000000372529,
+          "firstImage": 4.300000000279397,
+          "lastImage": 4.5,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 34.500244140625
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 4,
+          "epoch": 1797976768406,
+          "fcp": 24,
+          "load": 5.599999999627471,
+          "ttfb": 2.599999999627471,
+          "firstImage": 4.399999999906868,
+          "lastImage": 4.399999999906868,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 33.5
+        },
+        {
+          "action": "memory5",
+          "phase": "child",
+          "depth": 4,
+          "samples": [
+            {
+              "mib": 898.4301376342773,
+              "count": 7
+            },
+            {
+              "mib": 898.4301376342773,
+              "count": 7
+            },
+            {
+              "mib": 848.4301376342773,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 3,
+          "ms": 20.7001953125,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 2,
+          "ms": 12.399658203125,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 1,
+          "ms": 13,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "cached",
+          "depth": 0,
+          "ms": 69.2001953125,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "done",
+          "phase": "cached",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "browser": "Atlas",
+      "pair": 5,
+      "metrics": {
+        "startup_ms": 773.8,
+        "fresh_load_ms": 25.5,
+        "fresh_fcp_ms": 40,
+        "cached_load_ms": 12.3,
+        "cached_fcp_ms": 24,
+        "js_ms": 15.1,
+        "json_ms": 4.6,
+        "dom_ms": 17.9,
+        "canvas_ms": 5.1,
+        "scroll_p95_ms": 18,
+        "scroll_frames": 60,
+        "scroll_slow_pct": 0,
+        "memory_1_mib": 431.977,
+        "memory_5_mib": 852.2428,
+        "tab_open_ms": 33.25,
+        "tab_return_ms": 16.9
+      },
+      "env": {
+        "width": 1380,
+        "height": 785,
+        "scale": 2,
+        "visible": true,
+        "focus": true,
+        "windowWidth": 1380,
+        "windowHeight": 785,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+      },
+      "launch_epoch_ms": 1797976772329.0,
+      "events": [
+        {
+          "action": "start",
+          "phase": "start",
+          "depth": 0,
+          "epoch": 1797976773030.8,
+          "fcp": 72,
+          "load": 60.89999999990687,
+          "ttfb": 10.100000000093132,
+          "lastImage": null,
+          "images": 0,
+          "bytes": 0,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "fresh",
+          "phase": "fresh",
+          "depth": 0,
+          "epoch": 1797976774502.9,
+          "fcp": 40,
+          "load": 25.5,
+          "ttfb": 3.7999999998137355,
+          "firstImage": 8.100000000093132,
+          "lastImage": 19.5,
+          "images": 12,
+          "bytes": 1302540,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "memory1",
+          "phase": "fresh",
+          "depth": 0,
+          "samples": [
+            {
+              "mib": 432.07073974609375,
+              "count": 7
+            },
+            {
+              "mib": 431.97698974609375,
+              "count": 7
+            },
+            {
+              "mib": 414.47701263427734,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976776647.9,
+          "fcp": 24,
+          "load": 11.599999999627471,
+          "ttfb": 3.5,
+          "firstImage": 8.5,
+          "lastImage": 8.699999999720603,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976776887.8,
+          "fcp": 28,
+          "load": 12.299999999813735,
+          "ttfb": 4.699999999720603,
+          "firstImage": 9.299999999813735,
+          "lastImage": 9.5,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976777128.2,
+          "fcp": 24,
+          "load": 12.399999999906868,
+          "ttfb": 3.8999999999068677,
+          "firstImage": 8.700000000186265,
+          "lastImage": 8.899999999906868,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "workload",
+          "phase": "cached",
+          "depth": 0,
+          "workload": {
+            "js_ms": 15.100000000093132,
+            "json_ms": 4.600000000093132,
+            "dom_ms": 17.899999999906868,
+            "canvas_ms": 5.100000000093132,
+            "scroll_p95_ms": 18,
+            "scroll_frames": 60,
+            "scroll_slow_pct": 0
+          },
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 1,
+          "epoch": 1797976779513.7,
+          "fcp": 24,
+          "load": 6.7999999998137355,
+          "ttfb": 3.2999999998137355,
+          "firstImage": 5.600000000093132,
+          "lastImage": 5.7000000001862645,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 37.5
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 2,
+          "epoch": 1797976779851.7,
+          "fcp": 20,
+          "load": 5.7999999998137355,
+          "ttfb": 2.7000000001862645,
+          "firstImage": 4.7000000001862645,
+          "lastImage": 4.7999999998137355,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 30
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 3,
+          "epoch": 1797976780184.1,
+          "fcp": 20,
+          "load": 7.800000000279397,
+          "ttfb": 3.8000000002793968,
+          "firstImage": 6.5,
+          "lastImage": 6.600000000093132,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 31.800048828125
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 4,
+          "epoch": 1797976780519.6,
+          "fcp": 24,
+          "load": 5.900000000372529,
+          "ttfb": 2.7000000001862645,
+          "firstImage": 4.600000000093132,
+          "lastImage": 4.800000000279397,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 34.699951171875
+        },
+        {
+          "action": "memory5",
+          "phase": "child",
+          "depth": 4,
+          "samples": [
+            {
+              "mib": 902.2427978515625,
+              "count": 7
+            },
+            {
+              "mib": 852.2427978515625,
+              "count": 7
+            },
+            {
+              "mib": 852.2427978515625,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 3,
+          "ms": 21.199951171875,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 2,
+          "ms": 24.7998046875,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 1,
+          "ms": 12.10009765625,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "cached",
+          "depth": 0,
+          "ms": 12.60009765625,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "done",
+          "phase": "cached",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "browser": "Chrome",
+      "pair": 5,
+      "metrics": {
+        "startup_ms": 671.894,
+        "fresh_load_ms": 19.6,
+        "fresh_fcp_ms": 52,
+        "cached_load_ms": 10.7,
+        "cached_fcp_ms": 36,
+        "js_ms": 15,
+        "json_ms": 3.7,
+        "dom_ms": 11.4,
+        "canvas_ms": 2,
+        "scroll_p95_ms": 8.6,
+        "scroll_frames": 60,
+        "scroll_slow_pct": 0,
+        "memory_1_mib": 317.6216,
+        "memory_5_mib": 505.3562,
+        "tab_open_ms": 47.15,
+        "tab_return_ms": 6.65
+      },
+      "env": {
+        "width": 1380,
+        "height": 785,
+        "scale": 2,
+        "visible": true,
+        "focus": true,
+        "windowWidth": 1380,
+        "windowHeight": 872,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+      },
+      "launch_epoch_ms": 1797976784382.406,
+      "events": [
+        {
+          "action": "start",
+          "phase": "start",
+          "depth": 0,
+          "epoch": 1797976784946.3,
+          "fcp": 108,
+          "load": 81.10000000009313,
+          "ttfb": 67.89999999990687,
+          "lastImage": null,
+          "images": 0,
+          "bytes": 0,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "fresh",
+          "phase": "fresh",
+          "depth": 0,
+          "epoch": 1797976786432.8,
+          "fcp": 52,
+          "load": 19.600000000093132,
+          "ttfb": 4.699999999720603,
+          "firstImage": 8.899999999906868,
+          "lastImage": 17.699999999720603,
+          "images": 12,
+          "bytes": 1302540,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "memory1",
+          "phase": "fresh",
+          "depth": 0,
+          "samples": [
+            {
+              "mib": 318.04347229003906,
+              "count": 10
+            },
+            {
+              "mib": 317.19976806640625,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976788563.9,
+          "fcp": 36,
+          "load": 10.699999999720603,
+          "ttfb": 3.8999999999068677,
+          "firstImage": 7.7999999998137355,
+          "lastImage": 8,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976788799.9,
+          "fcp": 36,
+          "load": 11.799999999813735,
+          "ttfb": 4.899999999906868,
+          "firstImage": 9,
+          "lastImage": 9.199999999720603,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976789037.6,
+          "fcp": 40,
+          "load": 10.600000000093132,
+          "ttfb": 4.7000000001862645,
+          "firstImage": 8.100000000093132,
+          "lastImage": 8.200000000186265,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "workload",
+          "phase": "cached",
+          "depth": 0,
+          "workload": {
+            "js_ms": 15,
+            "json_ms": 3.7000000001862645,
+            "dom_ms": 11.399999999906868,
+            "canvas_ms": 2,
+            "scroll_p95_ms": 8.600000000093132,
+            "scroll_frames": 60,
+            "scroll_slow_pct": 0
+          },
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 1,
+          "epoch": 1797976790665.5,
+          "fcp": 36,
+          "load": 10.300000000279397,
+          "ttfb": 4,
+          "firstImage": 7.5,
+          "lastImage": 7.7000000001862645,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 49.199951171875
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 2,
+          "epoch": 1797976791003.5,
+          "fcp": 32,
+          "load": 10.100000000093132,
+          "ttfb": 5.100000000093132,
+          "firstImage": 7.5,
+          "lastImage": 7.800000000279397,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 45.10009765625
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 3,
+          "epoch": 1797976791341.9,
+          "fcp": 32,
+          "load": 10.699999999720603,
+          "ttfb": 5.5,
+          "firstImage": 8.399999999906868,
+          "lastImage": 8.5,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 44.7998046875
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 4,
+          "epoch": 1797976791681.3,
+          "fcp": 36,
+          "load": 11.299999999813735,
+          "ttfb": 5.5,
+          "firstImage": 9.600000000093132,
+          "lastImage": 9.799999999813735,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 49.400146484375
+        },
+        {
+          "action": "memory5",
+          "phase": "child",
+          "depth": 4,
+          "samples": [
+            {
+              "mib": 523.0280990600586,
+              "count": 10
+            },
+            {
+              "mib": 505.3561782836914,
+              "count": 10
+            },
+            {
+              "mib": 505.3561782836914,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 3,
+          "ms": 9.39990234375,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 2,
+          "ms": 3.80029296875,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 1,
+          "ms": 6.199951171875,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "returned",
+          "phase": "cached",
+          "depth": 0,
+          "ms": 7.10009765625,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "done",
+          "phase": "cached",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "browser": "Chrome",
+      "pair": 6,
+      "metrics": {
+        "startup_ms": 558.1602,
+        "fresh_load_ms": 28.1,
+        "fresh_fcp_ms": 60,
+        "cached_load_ms": 13.1,
+        "cached_fcp_ms": 40,
+        "js_ms": 14.7,
+        "json_ms": 3.7,
+        "dom_ms": 10.8,
+        "canvas_ms": 1.8,
+        "scroll_p95_ms": 8.7,
+        "scroll_frames": 60,
+        "scroll_slow_pct": 0,
+        "memory_1_mib": 311.0903,
+        "memory_5_mib": 525.4812,
+        "tab_open_ms": 42.45,
+        "tab_return_ms": 6.6
+      },
+      "env": {
+        "width": 1380,
+        "height": 785,
+        "scale": 2,
+        "visible": true,
+        "focus": true,
+        "windowWidth": 1380,
+        "windowHeight": 872,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+      },
+      "launch_epoch_ms": 1797976795526.94,
+      "events": [
+        {
+          "action": "start",
+          "phase": "start",
+          "depth": 0,
+          "epoch": 1797976795985.1,
+          "fcp": 100,
+          "load": 80.60000000009313,
+          "ttfb": 67.60000000009313,
+          "lastImage": null,
+          "images": 0,
+          "bytes": 0,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "fresh",
+          "phase": "fresh",
+          "depth": 0,
+          "epoch": 1797976797472.4,
+          "fcp": 60,
+          "load": 28.09999999962747,
+          "ttfb": 6.2999999998137355,
+          "firstImage": 10.899999999906868,
+          "lastImage": 24.899999999906868,
+          "images": 12,
+          "bytes": 1302540,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "memory1",
+          "phase": "fresh",
+          "depth": 0,
+          "samples": [
+            {
+              "mib": 311.4496765136719,
+              "count": 10
+            },
+            {
+              "mib": 310.73094940185547,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976799638.6,
+          "fcp": 44,
+          "load": 13.100000000093132,
+          "ttfb": 5.7000000001862645,
+          "firstImage": 10.700000000186265,
+          "lastImage": 10.800000000279397,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976799878.9,
+          "fcp": 40,
+          "load": 13.699999999720603,
+          "ttfb": 5.599999999627471,
+          "firstImage": 10.199999999720603,
+          "lastImage": 10.399999999906868,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976800118.1,
+          "fcp": 40,
+          "load": 12.700000000186265,
+          "ttfb": 5.7000000001862645,
+          "firstImage": 9.299999999813735,
+          "lastImage": 9.5,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "workload",
+          "phase": "cached",
+          "depth": 0,
+          "workload": {
+            "js_ms": 14.700000000186265,
+            "json_ms": 3.7000000001862645,
+            "dom_ms": 10.800000000279397,
+            "canvas_ms": 1.7999999998137355,
+            "scroll_p95_ms": 8.700000000186265,
+            "scroll_frames": 60,
+            "scroll_slow_pct": 0
+          },
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 1,
+          "epoch": 1797976801744.5,
+          "fcp": 32,
+          "load": 6.2000000001862645,
+          "ttfb": 3.3000000002793968,
+          "firstImage": 4.7000000001862645,
+          "lastImage": 4.800000000279397,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 43.199951171875
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 2,
+          "epoch": 1797976802073.5,
+          "fcp": 36,
+          "load": 6.7000000001862645,
+          "ttfb": 4.399999999906868,
+          "firstImage": 5.899999999906868,
+          "lastImage": 6,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 44.5
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 3,
+          "epoch": 1797976802404.6,
+          "fcp": 28,
+          "load": 7,
+          "ttfb": 2.8999999999068677,
+          "firstImage": 5.7000000001862645,
+          "lastImage": 5.7000000001862645,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 37.900146484375
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 4,
+          "epoch": 1797976802736.3,
+          "fcp": 32,
+          "load": 6.899999999906868,
+          "ttfb": 2.8999999999068677,
+          "firstImage": 4.600000000093132,
+          "lastImage": 4.899999999906868,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 41.699951171875
+        },
+        {
+          "action": "memory5",
+          "phase": "child",
+          "depth": 4,
+          "samples": [
+            {
+              "mib": 525.4811782836914,
+              "count": 10
+            },
+            {
+              "mib": 525.4811782836914,
+              "count": 10
+            },
+            {
+              "mib": 498.6061553955078,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 3,
+          "ms": 9.39990234375,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 2,
+          "ms": 4.599853515625,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 1,
+          "ms": 7.699951171875,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "returned",
+          "phase": "cached",
+          "depth": 0,
+          "ms": 5.5,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "done",
+          "phase": "cached",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "browser": "Atlas",
+      "pair": 6,
+      "metrics": {
+        "startup_ms": 1167.4431,
+        "fresh_load_ms": 28,
+        "fresh_fcp_ms": 212,
+        "cached_load_ms": 15.6,
+        "cached_fcp_ms": 28,
+        "js_ms": 14.4,
+        "json_ms": 4.3,
+        "dom_ms": 17.2,
+        "canvas_ms": 3.6,
+        "scroll_p95_ms": 19.6,
+        "scroll_frames": 60,
+        "scroll_slow_pct": 0,
+        "memory_1_mib": 400.0705,
+        "memory_5_mib": 848.4926,
+        "tab_open_ms": 35.55,
+        "tab_return_ms": 12.05
+      },
+      "env": {
+        "width": 1380,
+        "height": 785,
+        "scale": 2,
+        "visible": true,
+        "focus": true,
+        "windowWidth": 1380,
+        "windowHeight": 785,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+      },
+      "launch_epoch_ms": 1797976806542.657,
+      "events": [
+        {
+          "action": "start",
+          "phase": "start",
+          "depth": 0,
+          "epoch": 1797976807582.1,
+          "fcp": 128,
+          "load": 126.70000000018626,
+          "ttfb": 20.799999999813735,
+          "lastImage": null,
+          "images": 0,
+          "bytes": 0,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "fresh",
+          "phase": "fresh",
+          "depth": 0,
+          "epoch": 1797976809128,
+          "fcp": 212,
+          "load": 28,
+          "ttfb": 5.600000000093132,
+          "firstImage": 12.800000000279397,
+          "lastImage": 26.700000000186265,
+          "images": 12,
+          "bytes": 1302540,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "memory1",
+          "phase": "fresh",
+          "depth": 0,
+          "samples": [
+            {
+              "mib": 405.0548629760742,
+              "count": 7
+            },
+            {
+              "mib": 400.0705108642578,
+              "count": 7
+            },
+            {
+              "mib": 400.0705108642578,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976811415.3,
+          "fcp": 32,
+          "load": 15.699999999720603,
+          "ttfb": 5.5,
+          "firstImage": 11.299999999813735,
+          "lastImage": 11.5,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976811662.7,
+          "fcp": 28,
+          "load": 15.5,
+          "ttfb": 5.100000000093132,
+          "firstImage": 11.200000000186265,
+          "lastImage": 11.5,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976811911.6,
+          "fcp": 28,
+          "load": 15.600000000093132,
+          "ttfb": 5.2999999998137355,
+          "firstImage": 11.5,
+          "lastImage": 11.700000000186265,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "workload",
+          "phase": "cached",
+          "depth": 0,
+          "workload": {
+            "js_ms": 14.399999999906868,
+            "json_ms": 4.300000000279397,
+            "dom_ms": 17.200000000186265,
+            "canvas_ms": 3.599999999627471,
+            "scroll_p95_ms": 19.600000000093132,
+            "scroll_frames": 60,
+            "scroll_slow_pct": 0
+          },
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 1,
+          "epoch": 1797976814341.2,
+          "fcp": 28,
+          "load": 9.699999999720603,
+          "ttfb": 4.699999999720603,
+          "firstImage": 7.699999999720603,
+          "lastImage": 7.7999999998137355,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 48.599853515625
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 2,
+          "epoch": 1797976814681.5,
+          "fcp": 20,
+          "load": 7.7000000001862645,
+          "ttfb": 3.8000000002793968,
+          "firstImage": 6.2000000001862645,
+          "lastImage": 6.300000000279397,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 31.800048828125
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 3,
+          "epoch": 1797976815016.1,
+          "fcp": 24,
+          "load": 7.7999999998137355,
+          "ttfb": 3.8999999999068677,
+          "firstImage": 6.199999999720603,
+          "lastImage": 6.399999999906868,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 36.2001953125
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 4,
+          "epoch": 1797976815353.8,
+          "fcp": 24,
+          "load": 8,
+          "ttfb": 3.7999999998137355,
+          "firstImage": 6.5,
+          "lastImage": 6.599999999627471,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 34.89990234375
+        },
+        {
+          "action": "memory5",
+          "phase": "child",
+          "depth": 4,
+          "samples": [
+            {
+              "mib": 848.4925689697266,
+              "count": 7
+            },
+            {
+              "mib": 848.5081939697266,
+              "count": 7
+            },
+            {
+              "mib": 846.2113189697266,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 3,
+          "ms": 20.300048828125,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 2,
+          "ms": 10.5,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 1,
+          "ms": 10.699951171875,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "cached",
+          "depth": 0,
+          "ms": 13.400146484375,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "done",
+          "phase": "cached",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "browser": "Atlas",
+      "pair": 7,
+      "metrics": {
+        "startup_ms": 650.198,
+        "fresh_load_ms": 21.7,
+        "fresh_fcp_ms": 272,
+        "cached_load_ms": 11.8,
+        "cached_fcp_ms": 24,
+        "js_ms": 18.8,
+        "json_ms": 4.4,
+        "dom_ms": 18.8,
+        "canvas_ms": 2,
+        "scroll_p95_ms": 19.3,
+        "scroll_frames": 60,
+        "scroll_slow_pct": 0,
+        "memory_1_mib": 400.6487,
+        "memory_5_mib": 898.4301,
+        "tab_open_ms": 34.8,
+        "tab_return_ms": 15.65
+      },
+      "env": {
+        "width": 1380,
+        "height": 785,
+        "scale": 2,
+        "visible": true,
+        "focus": true,
+        "windowWidth": 1380,
+        "windowHeight": 785,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+      },
+      "launch_epoch_ms": 1797976819261.102,
+      "events": [
+        {
+          "action": "start",
+          "phase": "start",
+          "depth": 0,
+          "epoch": 1797976819831.3,
+          "fcp": 80,
+          "load": 74.90000000037253,
+          "ttfb": 14.200000000186265,
+          "lastImage": null,
+          "images": 0,
+          "bytes": 0,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "fresh",
+          "phase": "fresh",
+          "depth": 0,
+          "epoch": 1797976821319.5,
+          "fcp": 272,
+          "load": 21.700000000186265,
+          "ttfb": 4.2000000001862645,
+          "firstImage": 9.600000000093132,
+          "lastImage": 20.800000000279397,
+          "images": 12,
+          "bytes": 1302540,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "memory1",
+          "phase": "fresh",
+          "depth": 0,
+          "samples": [
+            {
+              "mib": 405.648681640625,
+              "count": 7
+            },
+            {
+              "mib": 400.6487045288086,
+              "count": 7
+            },
+            {
+              "mib": 387.0080795288086,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976823663.4,
+          "fcp": 24,
+          "load": 11.800000000279397,
+          "ttfb": 3.7000000001862645,
+          "firstImage": 8.800000000279397,
+          "lastImage": 8.899999999906868,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976823908.3,
+          "fcp": 176,
+          "load": 15.100000000093132,
+          "ttfb": 5.5,
+          "firstImage": 11.700000000186265,
+          "lastImage": 11.900000000372529,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976824235.4,
+          "fcp": 24,
+          "load": 10.399999999906868,
+          "ttfb": 3.3000000002793968,
+          "firstImage": 7.399999999906868,
+          "lastImage": 7.5,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "workload",
+          "phase": "cached",
+          "depth": 0,
+          "workload": {
+            "js_ms": 18.799999999813735,
+            "json_ms": 4.400000000372529,
+            "dom_ms": 18.800000000279397,
+            "canvas_ms": 2,
+            "scroll_p95_ms": 19.299999999813735,
+            "scroll_frames": 60,
+            "scroll_slow_pct": 0
+          },
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 1,
+          "epoch": 1797976826653.7,
+          "fcp": 24,
+          "load": 7.7999999998137355,
+          "ttfb": 3.6999999997206032,
+          "firstImage": 6.2999999998137355,
+          "lastImage": 6.5,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 35.60009765625
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 2,
+          "epoch": 1797976826990.4,
+          "fcp": 24,
+          "load": 7.300000000279397,
+          "ttfb": 3,
+          "firstImage": 5.600000000093132,
+          "lastImage": 5.7000000001862645,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 34
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 3,
+          "epoch": 1797976827322,
+          "fcp": 20,
+          "load": 6.100000000093132,
+          "ttfb": 2.2999999998137355,
+          "firstImage": 4.2000000001862645,
+          "lastImage": 4.399999999906868,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 29.60009765625
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 4,
+          "epoch": 1797976827654.5,
+          "fcp": 28,
+          "load": 5.2000000001862645,
+          "ttfb": 2.3000000002793968,
+          "firstImage": 3.8999999999068677,
+          "lastImage": 4.100000000093132,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 38.10009765625
+        },
+        {
+          "action": "memory5",
+          "phase": "child",
+          "depth": 4,
+          "samples": [
+            {
+              "mib": 898.4301376342773,
+              "count": 7
+            },
+            {
+              "mib": 898.4301376342773,
+              "count": 7
+            },
+            {
+              "mib": 848.4301376342773,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 3,
+          "ms": 19.599853515625,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 2,
+          "ms": 15.60009765625,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 1,
+          "ms": 13.599853515625,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "cached",
+          "depth": 0,
+          "ms": 15.699951171875,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "done",
+          "phase": "cached",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "browser": "Chrome",
+      "pair": 7,
+      "metrics": {
+        "startup_ms": 860.8201,
+        "fresh_load_ms": 22.3,
+        "fresh_fcp_ms": 48,
+        "cached_load_ms": 9.8,
+        "cached_fcp_ms": 36,
+        "js_ms": 15.2,
+        "json_ms": 3.9,
+        "dom_ms": 10.4,
+        "canvas_ms": 1.7,
+        "scroll_p95_ms": 8.8,
+        "scroll_frames": 60,
+        "scroll_slow_pct": 0,
+        "memory_1_mib": 298.6606,
+        "memory_5_mib": 506.028,
+        "tab_open_ms": 47.9501,
+        "tab_return_ms": 6.0
+      },
+      "env": {
+        "width": 1380,
+        "height": 785,
+        "scale": 2,
+        "visible": true,
+        "focus": true,
+        "windowWidth": 1380,
+        "windowHeight": 872,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+      },
+      "launch_epoch_ms": 1797976831515.78,
+      "events": [
+        {
+          "action": "start",
+          "phase": "start",
+          "depth": 0,
+          "epoch": 1797976832232.6,
+          "fcp": 144,
+          "load": 102.29999999981374,
+          "ttfb": 85.39999999990687,
+          "lastImage": null,
+          "images": 0,
+          "bytes": 0,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "fresh",
+          "phase": "fresh",
+          "depth": 0,
+          "epoch": 1797976833743,
+          "fcp": 48,
+          "load": 22.300000000279397,
+          "ttfb": 4.600000000093132,
+          "firstImage": 7.600000000093132,
+          "lastImage": 17.200000000186265,
+          "images": 12,
+          "bytes": 1302540,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "memory1",
+          "phase": "fresh",
+          "depth": 0,
+          "samples": [
+            {
+              "mib": 299.1840057373047,
+              "count": 10
+            },
+            {
+              "mib": 298.1371765136719,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976835877.4,
+          "fcp": 40,
+          "load": 10.700000000186265,
+          "ttfb": 4.800000000279397,
+          "firstImage": 7.7000000001862645,
+          "lastImage": 7.899999999906868,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976836114,
+          "fcp": 36,
+          "load": 9.700000000186265,
+          "ttfb": 4,
+          "firstImage": 7.100000000093132,
+          "lastImage": 7.2999999998137355,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976836348.2,
+          "fcp": 36,
+          "load": 9.799999999813735,
+          "ttfb": 3.6999999997206032,
+          "firstImage": 7.399999999906868,
+          "lastImage": 7.600000000093132,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "workload",
+          "phase": "cached",
+          "depth": 0,
+          "workload": {
+            "js_ms": 15.200000000186265,
+            "json_ms": 3.8999999999068677,
+            "dom_ms": 10.399999999906868,
+            "canvas_ms": 1.7000000001862645,
+            "scroll_p95_ms": 8.799999999813735,
+            "scroll_frames": 60,
+            "scroll_slow_pct": 0
+          },
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 1,
+          "epoch": 1797976837981.1,
+          "fcp": 36,
+          "load": 13.5,
+          "ttfb": 6.699999999720603,
+          "firstImage": 11.199999999720603,
+          "lastImage": 11.399999999906868,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 56.000244140625
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 2,
+          "epoch": 1797976838322.2,
+          "fcp": 28,
+          "load": 9.5,
+          "ttfb": 4.699999999720603,
+          "firstImage": 7.5,
+          "lastImage": 7.599999999627471,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 40.699951171875
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 3,
+          "epoch": 1797976838657.8,
+          "fcp": 44,
+          "load": 6.400000000372529,
+          "ttfb": 3.7000000001862645,
+          "firstImage": 5.400000000372529,
+          "lastImage": 5.5,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 55.2001953125
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 4,
+          "epoch": 1797976838988.3,
+          "fcp": 28,
+          "load": 7.100000000093132,
+          "ttfb": 3.2000000001862645,
+          "firstImage": 4.899999999906868,
+          "lastImage": 4.899999999906868,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 37.699951171875
+        },
+        {
+          "action": "memory5",
+          "phase": "child",
+          "depth": 4,
+          "samples": [
+            {
+              "mib": 506.0280075073242,
+              "count": 10
+            },
+            {
+              "mib": 506.0280075073242,
+              "count": 10
+            },
+            {
+              "mib": 488.2936096191406,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 3,
+          "ms": 7.7998046875,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 2,
+          "ms": 5.5,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 1,
+          "ms": 6.10009765625,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "returned",
+          "phase": "cached",
+          "depth": 0,
+          "ms": 5.89990234375,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "done",
+          "phase": "cached",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "browser": "Chrome",
+      "pair": 8,
+      "metrics": {
+        "startup_ms": 517.6238,
+        "fresh_load_ms": 25.3,
+        "fresh_fcp_ms": 60,
+        "cached_load_ms": 12.5,
+        "cached_fcp_ms": 40,
+        "js_ms": 16.3,
+        "json_ms": 4,
+        "dom_ms": 10.2,
+        "canvas_ms": 5.4,
+        "scroll_p95_ms": 8.8,
+        "scroll_frames": 60,
+        "scroll_slow_pct": 0,
+        "memory_1_mib": 297.4575,
+        "memory_5_mib": 497.6218,
+        "tab_open_ms": 50.7501,
+        "tab_return_ms": 6.6998
+      },
+      "env": {
+        "width": 1380,
+        "height": 785,
+        "scale": 2,
+        "visible": true,
+        "focus": true,
+        "windowWidth": 1380,
+        "windowHeight": 872,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+      },
+      "launch_epoch_ms": 1797976842726.7761,
+      "events": [
+        {
+          "action": "start",
+          "phase": "start",
+          "depth": 0,
+          "epoch": 1797976843148.4,
+          "fcp": 96,
+          "load": 81.8000000002794,
+          "ttfb": 53.10000000009313,
+          "lastImage": null,
+          "images": 0,
+          "bytes": 0,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "fresh",
+          "phase": "fresh",
+          "depth": 0,
+          "epoch": 1797976844636.3,
+          "fcp": 60,
+          "load": 25.300000000279397,
+          "ttfb": 5.7000000001862645,
+          "firstImage": 10.600000000093132,
+          "lastImage": 20.800000000279397,
+          "images": 12,
+          "bytes": 1302540,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "memory1",
+          "phase": "fresh",
+          "depth": 0,
+          "samples": [
+            {
+              "mib": 297.9027786254883,
+              "count": 10
+            },
+            {
+              "mib": 297.01219940185547,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976846797.3,
+          "fcp": 40,
+          "load": 12.299999999813735,
+          "ttfb": 5.199999999720603,
+          "firstImage": 8.699999999720603,
+          "lastImage": 8.899999999906868,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976847035.5,
+          "fcp": 44,
+          "load": 13.5,
+          "ttfb": 6.2000000001862645,
+          "firstImage": 10.5,
+          "lastImage": 10.700000000186265,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976847274.3,
+          "fcp": 40,
+          "load": 12.5,
+          "ttfb": 5.2000000001862645,
+          "firstImage": 9.700000000186265,
+          "lastImage": 9.900000000372529,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "workload",
+          "phase": "cached",
+          "depth": 0,
+          "workload": {
+            "js_ms": 16.299999999813735,
+            "json_ms": 4,
+            "dom_ms": 10.200000000186265,
+            "canvas_ms": 5.399999999906868,
+            "scroll_p95_ms": 8.799999999813735,
+            "scroll_frames": 60,
+            "scroll_slow_pct": 0
+          },
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 1,
+          "epoch": 1797976848943,
+          "fcp": 28,
+          "load": 5.5,
+          "ttfb": 2.3999999999068677,
+          "firstImage": 4.2000000001862645,
+          "lastImage": 4.2000000001862645,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 42.199951171875
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 2,
+          "epoch": 1797976849276.3,
+          "fcp": 44,
+          "load": 6.800000000279397,
+          "ttfb": 3.2000000001862645,
+          "firstImage": 6.100000000093132,
+          "lastImage": 6.2000000001862645,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 58
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 3,
+          "epoch": 1797976849609.1,
+          "fcp": 36,
+          "load": 8.899999999906868,
+          "ttfb": 3.599999999627471,
+          "firstImage": 8,
+          "lastImage": 8.099999999627471,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 47.400146484375
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 4,
+          "epoch": 1797976849943.6,
+          "fcp": 44,
+          "load": 7.100000000093132,
+          "ttfb": 3.5,
+          "firstImage": 6.399999999906868,
+          "lastImage": 6.399999999906868,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 872,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+          },
+          "ms": 54.10009765625
+        },
+        {
+          "action": "memory5",
+          "phase": "child",
+          "depth": 4,
+          "samples": [
+            {
+              "mib": 501.4186553955078,
+              "count": 10
+            },
+            {
+              "mib": 497.6217803955078,
+              "count": 10
+            },
+            {
+              "mib": 483.9342803955078,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 3,
+          "ms": 9.199951171875,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 2,
+          "ms": 6.2998046875,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 1,
+          "ms": 6.499755859375,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "returned",
+          "phase": "cached",
+          "depth": 0,
+          "ms": 6.89990234375,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "done",
+          "phase": "cached",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "browser": "Atlas",
+      "pair": 8,
+      "metrics": {
+        "startup_ms": 819.7732,
+        "fresh_load_ms": 24,
+        "fresh_fcp_ms": 108,
+        "cached_load_ms": 13.4,
+        "cached_fcp_ms": 24,
+        "js_ms": 15,
+        "json_ms": 4.8,
+        "dom_ms": 17.3,
+        "canvas_ms": 2,
+        "scroll_p95_ms": 16.9,
+        "scroll_frames": 60,
+        "scroll_slow_pct": 0,
+        "memory_1_mib": 390.0862,
+        "memory_5_mib": 848.0552,
+        "tab_open_ms": 36.9501,
+        "tab_return_ms": 15.55
+      },
+      "env": {
+        "width": 1380,
+        "height": 785,
+        "scale": 2,
+        "visible": true,
+        "focus": true,
+        "windowWidth": 1380,
+        "windowHeight": 785,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+      },
+      "launch_epoch_ms": 1797976853624.827,
+      "events": [
+        {
+          "action": "start",
+          "phase": "start",
+          "depth": 0,
+          "epoch": 1797976854188.6,
+          "fcp": 256,
+          "load": 233.59999999962747,
+          "ttfb": 28.5,
+          "lastImage": null,
+          "images": 0,
+          "bytes": 0,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "fresh",
+          "phase": "fresh",
+          "depth": 0,
+          "epoch": 1797976855834.8,
+          "fcp": 108,
+          "load": 24,
+          "ttfb": 5.300000000279397,
+          "firstImage": 10.700000000186265,
+          "lastImage": 23.600000000093132,
+          "images": 12,
+          "bytes": 1302540,
+          "cached": 0,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "memory1",
+          "phase": "fresh",
+          "depth": 0,
+          "samples": [
+            {
+              "mib": 392.7268524169922,
+              "count": 7
+            },
+            {
+              "mib": 387.4456253051758,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976857986.5,
+          "fcp": 24,
+          "load": 11,
+          "ttfb": 2.8999999999068677,
+          "firstImage": 8.100000000093132,
+          "lastImage": 8.299999999813735,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976858230.2,
+          "fcp": 24,
+          "load": 15,
+          "ttfb": 4.900000000372529,
+          "firstImage": 11,
+          "lastImage": 11.200000000186265,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "cached",
+          "phase": "cached",
+          "depth": 0,
+          "epoch": 1797976858475.8,
+          "fcp": 24,
+          "load": 13.400000000372529,
+          "ttfb": 4.100000000093132,
+          "firstImage": 9.5,
+          "lastImage": 9.700000000186265,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "workload",
+          "phase": "cached",
+          "depth": 0,
+          "workload": {
+            "js_ms": 15,
+            "json_ms": 4.7999999998137355,
+            "dom_ms": 17.300000000279397,
+            "canvas_ms": 2,
+            "scroll_p95_ms": 16.899999999906868,
+            "scroll_frames": 60,
+            "scroll_slow_pct": 0
+          },
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": true,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          }
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 1,
+          "epoch": 1797976861438.1,
+          "fcp": 32,
+          "load": 17.699999999720603,
+          "ttfb": 11.5,
+          "firstImage": 14.5,
+          "lastImage": 14.699999999720603,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 620.900146484375
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 2,
+          "epoch": 1797976861790.7,
+          "fcp": 24,
+          "load": 7.7000000001862645,
+          "ttfb": 3.8000000002793968,
+          "firstImage": 6.400000000372529,
+          "lastImage": 6.600000000093132,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 35.2998046875
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 3,
+          "epoch": 1797976862132,
+          "fcp": 24,
+          "load": 7.600000000093132,
+          "ttfb": 3.5,
+          "firstImage": 6.100000000093132,
+          "lastImage": 6.199999999720603,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 35.300048828125
+        },
+        {
+          "action": "opened",
+          "phase": "child",
+          "depth": 4,
+          "epoch": 1797976862465,
+          "fcp": 28,
+          "load": 6.599999999627471,
+          "ttfb": 3.1999999997206032,
+          "firstImage": 5.199999999720603,
+          "lastImage": 5.399999999906868,
+          "images": 12,
+          "bytes": 0,
+          "cached": 12,
+          "env": {
+            "width": 1380,
+            "height": 785,
+            "scale": 2,
+            "visible": true,
+            "focus": false,
+            "windowWidth": 1380,
+            "windowHeight": 785,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+          },
+          "ms": 38.60009765625
+        },
+        {
+          "action": "memory5",
+          "phase": "child",
+          "depth": 4,
+          "samples": [
+            {
+              "mib": 850.3833312988281,
+              "count": 7
+            },
+            {
+              "mib": 848.0552062988281,
+              "count": 7
+            },
+            {
+              "mib": 842.8677062988281,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 3,
+          "ms": 24.599853515625,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 2,
+          "ms": 17.699951171875,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "child",
+          "depth": 1,
+          "ms": 13.2001953125,
+          "hiding": true,
+          "focused": false
+        },
+        {
+          "action": "returned",
+          "phase": "cached",
+          "depth": 0,
+          "ms": 13.400146484375,
+          "hiding": true,
+          "focused": true
+        },
+        {
+          "action": "done",
+          "phase": "cached",
+          "depth": 0
+        }
+      ]
+    }
+  ],
+  "excluded": []
+}

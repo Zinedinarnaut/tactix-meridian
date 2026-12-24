@@ -1,0 +1,34 @@
+[Unit]
+Description=Dot owner-only email poll
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/atlas-dot-mail/mail.cred
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+User=atlas-dot-mail
+StateDirectory=atlas-dot-mail
+StateDirectoryMode=0700
+LoadCredentialEncrypted=mail:/etc/atlas-dot-mail/mail.cred
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/atlas-dot-mail/dot_mail.py
+TimeoutStartSec=100
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+CapabilityBoundingSet=
+MemoryMax=96M
+TasksMax=8
+LimitCORE=0

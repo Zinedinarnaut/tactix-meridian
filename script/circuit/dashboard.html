@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>TACTIX Meridian Circuit · Local test</title>
+  <link rel="icon" href="./atlas.png">
+  <link rel="stylesheet" href="./dashboard.css">
+  <script src="./dashboard.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <g id="plate">
+        <path class="edge" d="M6 23v6q0 3 5 5l32 16q5 2.5 10 0l32-16q5-2 5-5v-6Z"/>
+        <path class="face" d="M11 19 43 3q5-2.5 10 0l32 16q10 4 0 9L53 44q-5 2.5-10 0L11 28Q1 23 11 19Z"/>
+        <path class="edge-light" d="M9 27 43 44q5 2.5 10 0l34-17"/>
+      </g>
+      <symbol id="stack" viewBox="0 0 96 84">
+        <use href="#plate" y="28"/>
+        <use href="#plate" y="14"/>
+        <use href="#plate"/>
+        <path class="rim" d="M15 22 44 7q4-2 8 0l29 15"/>
+        <ellipse class="signal" cx="48" cy="23" rx="11" ry="5.5"/>
+        <ellipse class="core" cx="48" cy="23" rx="5" ry="2.5"/>
+      </symbol>
+      <symbol id="reload" viewBox="0 0 24 24">
+        <path d="M3.5 10A8.6 8.6 0 0 1 18 5.7L21 9m0-6v6h-6m5.5 5A8.6 8.6 0 0 1 6 18.3L3 15m0 6v-6h6"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main>
+    <header>
+      <div class="brand">
+        <img src="./atlas.png" alt="" width="46" height="46">
+        <h1>TACTIX Meridian Circuit</h1>
+        <span class="badge">Local test</span>
+      </div>
+      <button type="button" id="rebuild" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#reload"/></svg>
+        Rebuild
+      </button>
+      <p class="disclosure">This tests a generated page on this Mac only. It does not protect your browsing or provide anonymity.</p>
+    </header>
+
+    <noscript>Enable JavaScript to check the local circuit.</noscript>
+    <div id="failure" role="alert" hidden>
+      <p>Can’t reach the local test. Check that the lab is still running on this Mac.</p>
+      <button type="button" id="retry">Retry</button>
+    </div>
+    <section class="route panel" aria-labelledby="route-title" aria-busy="true">
+      <div class="heading">
+        <h2 id="route-title">Checking circuit…</h2>
+        <span id="generation"></span>
+      </div>
+      <ol class="nodes" aria-label="Local request path">
+        <li id="gateway">
+          <div class="picture endpoint" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="3.5" width="20" height="16.5" rx="3"/>
+              <path d="M2 8.5h20M6 6h.1m2.9 0h.1M9 12l2.5 2-2.5 2m5 0h2"/>
+            </svg>
+          </div>
+          <strong>Gateway</strong><span class="status">Checking</span>
+        </li>
+        <li id="entry">
+          <div class="picture" aria-hidden="true"><svg viewBox="0 0 96 84"><use href="#stack"/></svg></div>
+          <strong>Entry</strong><span class="status">Checking</span>
+        </li>
+        <li id="middle">
+          <div class="picture" aria-hidden="true"><svg viewBox="0 0 96 84"><use href="#stack"/></svg></div>
+          <strong>Middle</strong><span class="status">Checking</span>
+        </li>
+        <li id="exit">
+          <div class="picture" aria-hidden="true"><svg viewBox="0 0 96 84"><use href="#stack"/></svg></div>
+          <strong>Exit</strong><span class="status">Checking</span>
+        </li>
+        <li id="origin">
+          <div class="picture endpoint" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v5a1 1 0 0 0 1 1h5M8 12h8m-8 4h5"/>
+            </svg>
+          </div>
+          <strong>Test page</strong><span class="status">Local only</span>
+        </li>
+      </ol>
+      <div class="actions">
+        <p id="hint">Waiting for the local gateway.</p>
+        <div class="buttons">
+          <button type="button" id="pause" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="2"/></svg>
+            Stop middle
+          </button>
+          <button type="button" class="primary" id="probe" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-6 18-4.2-7.8L3 9Zm0 0L10.8 13.2"/></svg>
+            Send test
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="readout" aria-labelledby="latest">
+      <h2 id="latest">Latest test</h2>
+      <div class="panel results">
+        <div id="outcome">
+          <div class="stamp" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path class="idle" d="M3 12h4l3-8 4 16 3-8h4"/>
+              <path class="passed" d="m4 12 5 5L20 6"/>
+              <path class="blocked" d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Zm-3.5 9.5 2.5 2.5 4.5-5"/>
+              <path class="error" d="M12 7v6m0 3v.5M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 id="verdict">Checking for results…</h3>
+            <p id="detail"></p>
+          </div>
+        </div>
+        <dl>
+          <div><dt>Elapsed time</dt><dd id="elapsed">—</dd></div>
+          <div><dt>Page hits</dt><dd id="hits">—</dd></div>
+        </dl>
+      </div>
+    </section>
+    <div id="announcement" role="status" aria-atomic="true" class="visually-hidden"></div>
+  </main>
+</body>
+</html>

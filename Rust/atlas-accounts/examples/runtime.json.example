@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "postgresURL": "postgresql://atlas_runtime:REPLACE_DB_PASSWORD@127.0.0.1:5432/atlas_accounts",
+  "redisURL": "redis://atlas_runtime:REPLACE_REDIS_PASSWORD@127.0.0.1:6379/0"
+}

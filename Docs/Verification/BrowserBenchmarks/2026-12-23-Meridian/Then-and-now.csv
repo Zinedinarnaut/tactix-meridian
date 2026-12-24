@@ -1,0 +1,19 @@
+test,unit,old_atlas,old_chrome,old_atlas_minus_chrome,new_meridian,new_chrome,new_meridian_minus_chrome,new_meridian_wins,new_chrome_wins,ties
+Browser startup,ms,775.678,567.4756,208.2024,532.01,578.3475,-46.3375,7,1,0
+First visible content,ms,76.0,50.0,26.0,56.0,54.0,2.0,4,4,0
+First page load,ms,24.7,22.65,2.05,28.3,22.35,5.95,2,6,0
+Repeat visit · first content,ms,24.0,40.0,-16.0,28.0,40.0,-12.0,8,0,0
+Repeat visit · page load,ms,12.05,12.75,-0.7,13.25,13.35,-0.1,2,6,0
+JavaScript processing,ms,15.15,15.2,-0.05,15.15,15.3,-0.15,4,4,0
+JSON processing,ms,4.45,3.9,0.55,4.15,3.85,0.3,0,8,0
+Page updates and layout,ms,17.85,10.35,7.5,17.2,11.7,5.5,0,8,0
+2D canvas,ms,2.8,1.9,0.9,2.25,1.65,0.6,2,6,0
+Scrolling · 95th percentile,ms,18.85,8.8,10.05,9.8,8.75,1.05,1,6,1
+Scrolling · intervals over 25 ms,%,0.0,0.0,0.0,0.0,0.0,0.0,0,0,8
+Open a link in a new tab,ms,34.7501,47.55,-12.8,37.0251,51.3,-14.275,8,0,0
+Return to an existing tab,ms,15.275,6.625,8.65,17.575,5.6,11.975,0,8,0
+Request to navigation,ms,10.975,11.7501,-0.775,13.525,12.3499,1.175,1,7,0
+Navigation to first byte,ms,2.95,4.025,-1.075,4.2,5.225,-1.025,7,1,0
+First byte to visible content,ms,20.575,28.8,-8.225,19.425,32.4,-12.975,8,0,0
+One tab,MiB,416.3129,308.7466,107.5663,430.3989,307.184,123.2149,2,6,0
+Five tabs,MiB,851.5396,505.0045,346.5351,893.391,526.7156,366.6754,0,8,0

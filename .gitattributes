@@ -1,0 +1,5 @@
+# Filter lists are verified byte-for-byte against Resources/Shields/SHA256SUMS.
+/Resources/Shields/easylist.txt -text whitespace=-blank-at-eol
+/Resources/Shields/easyprivacy.txt -text whitespace=-blank-at-eol
+# Python's CSV writer emits CRLF for these reports.
+/Docs/Verification/BrowserBenchmarks/**/*.csv whitespace=cr-at-eol

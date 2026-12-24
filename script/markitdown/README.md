@@ -1,0 +1,9 @@
+# Dot Office reader for macOS
+
+Run `script/markitdown/install.sh` once with [uv](https://docs.astral.sh/uv/) available on your PATH. It downloads CPython 3.12.16 and the hash-pinned wheels for [MarkItDown](https://github.com/microsoft/markitdown) 0.1.10 in a user-local runtime under `~/.local/share/atlas/markitdown`. The install needs internet access. The reader runs offline, requires no Python path configuration, and can operate after this repository is moved. If the runtime is missing Meridian can still read PDF and text.
+
+Choose **Read text, code, PDF or Office files…** in Dot and select one DOCX, PPTX or XLSX file up to 10 MiB. Review the proposed text and remove any private content before sending. A workbook can contain hidden sheets and a slideshow can contain speaker notes. The selection and review flow is the same as for text files. Meridian sends a byte stream to a separate process, keeps the original file path out of the converter, and limits the preview to 32 KiB of UTF-8. Conversion may omit charts or formatting.
+
+The launcher requires macOS `sandbox-exec`, denies network access and process forks and restricts file reads to system files and the local runtime. Failure to launch the sandbox stops conversion. The worker selects only the requested Office converter and rejects encrypted archives, VBA projects, more than 2,048 archive members, members over 16 MiB, expansion beyond 48 MiB total, and ratios above 100 for members over 1 MiB. It limits CPU to 12 seconds. Meridian monitors resident memory against 512 MiB and enforces a 20-second deadline.
+
+Run the repository’s Swift tests with filter `DotOfficeDocumentTests` after setup. These use synthetic documents and check Markdown, clipping, credential rejection, archive limits, sandbox network restrictions, and file access. The suite skips when the optional reader is absent.

@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1020" width="1120" height="1020"
+     role="img" aria-labelledby="title description">
+  <title id="title">TACTIX Meridian · Mesh Encrypted Network through Sydney1</title>
+  <desc id="description">Meridian on Mac sends traffic to a Raspberry Pi relay and on to Sydney1. Replies take the reverse path.
+    Separate authenticated QUIC connections carry Browser, Dot, Agents and Services traffic through the Pi.
+    The UDP destination ports at the Pi and Sydney1 are respectively 48524 to 48520, 48525 to 48521,
+    48526 to 48522 and 48527 to 48523. Sydney1 checks DNS answers and connects to the public destination.
+    For HTTPS the website TLS session extends from the Mac to the destination.</desc>
+  <defs>
+    <style>
+      text { font-family: "Helvetica Neue", Arial, sans-serif; fill: #152733 }
+      .kicker { font-size: 15px; font-weight: 700; letter-spacing: 2.1px }
+      .heading { font-size: 38px; font-weight: 700; letter-spacing: -1px }
+      .node { font-size: 23px; font-weight: 700; fill: #f9fbfd }
+      .note { font-size: 18px; fill: #c2d2dc }
+      .key { font-size: 18px; font-weight: 600 }
+      .mono { font: 600 19px Menlo, Consolas, monospace; letter-spacing: 0.6px }
+      .caption { font-size: 17px; fill: #435968 }
+      .column { font-size: 15px; font-weight: 700; fill: #465c68; letter-spacing: 1px }
+      .lane { font-size: 20px; font-weight: 700 }
+      .ink { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round }
+    </style>
+    <linearGradient id="night" x2="1" y2="0.6">
+      <stop stop-color="#10202b"/>
+      <stop offset="1" stop-color="#152e3c"/>
+    </linearGradient>
+    <g id="exchange" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 -8H146m-8 -6 8 6-8 6" stroke="#80edc7"/>
+      <path d="M146 8H0m8 -6-8 6 8 6" stroke="#8ea8bc"/>
+    </g>
+    <g id="ring">
+      <circle r="48" fill="#193744" stroke="#40606e" stroke-width="1.5"/>
+      <circle r="42" fill="none" stroke="#294955"/>
+    </g>
+    <g id="ports" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round">
+      <circle cx="0" cy="0" r="5" fill="currentColor"/>
+      <path d="M6 0H88m-7 -5 7 5-7 5"/>
+      <path d="M184 0H316m-7 -5 7 5-7 5"/>
+    </g>
+    <g id="lock" class="ink" stroke-width="2">
+      <rect x="-9" y="-2" width="18" height="14" rx="3"/>
+      <path d="M-6 -2v-4a6 6 0 0 1 12 0v4M0 4v3"/>
+    </g>
+  </defs>
+
+  <!-- Physical hops. The two aligned spans below show the logical endpoints. -->
+  <rect width="1120" height="1020" fill="#f6f9f9"/>
+  <rect width="1120" height="494" fill="url(#night)"/>
+  <text x="46" y="45" class="kicker" style="fill:#80edc7">TACTIX MERIDIAN</text>
+  <text x="1074" y="45" text-anchor="end" class="kicker" style="fill:#c2d2dc">PINNED ROUTE  /  SYDNEY1</text>
+  <text x="44" y="100" class="heading" style="fill:#fff">Mesh Encrypted Network</text>
+  <use href="#exchange" x="211" y="196"/>
+  <use href="#exchange" x="484" y="196"/>
+  <use href="#exchange" x="757" y="196"/>
+  <g text-anchor="middle" class="key">
+    <text x="284" y="167" style="fill:#80edc7">LAN</text>
+    <text x="557" y="167" style="fill:#80edc7">UDP relay</text>
+    <text x="830" y="167" style="fill:#80edc7">TCP 443</text>
+  </g>
+  <g transform="translate(148 196)">
+    <use href="#ring"/>
+    <g class="ink" color="#9af5d4">
+      <rect x="-23" y="-19" width="46" height="31" rx="3"/>
+      <path d="M-23 12l-6 7h58l-6-7M-10 4l6-15 4 10 5-10 5 15"/>
+    </g>
+  </g>
+  <g transform="translate(421 196)">
+    <use href="#ring"/>
+    <g class="ink" color="#9af5d4">
+      <rect x="-24" y="-20" width="48" height="40" rx="5"/>
+      <path d="M-17-13h22M-17 14h13M13-11h11M13 0h11M13 11h11M-6-5V-13M-15 2h-9"/>
+      <rect x="-15" y="-5" width="16" height="13" rx="1"/>
+    </g>
+  </g>
+  <g transform="translate(694 196)">
+    <use href="#ring"/>
+    <g class="ink" color="#9af5d4">
+      <rect x="-23" y="-20" width="46" height="17" rx="4"/>
+      <rect x="-23" y="3" width="46" height="17" rx="4"/>
+      <path d="M-15-11.5h1m5 0h1m14 0h9M-15 11.5h1m5 0h1m14 0h9"/>
+    </g>
+  </g>
+  <g transform="translate(967 196)">
+    <use href="#ring"/>
+    <g class="ink" color="#aed1ff">
+      <circle r="23"/>
+      <ellipse rx="10" ry="23"/>
+      <path d="M-23 0h46M-19-13q19 6 38 0M-19 13q19-6 38 0"/>
+    </g>
+  </g>
+  <g text-anchor="middle">
+    <text x="148" y="281" class="node">Meridian on Mac</text>
+    <text x="421" y="281" class="node">Raspberry Pi</text>
+    <text x="694" y="281" class="node">Sydney1</text>
+    <text x="967" y="281" class="node">Website or API</text>
+    <g class="note">
+      <text x="148" y="311" class="note">The Rust helper opens<tspan x="148" dy="24">a stream for the site.</tspan></text>
+      <text x="421" y="311" class="note">Forwards encrypted<tspan x="421" dy="24">packets both ways.</tspan></text>
+      <text x="694" y="311" class="note">Resolves the host and<tspan x="694" dy="24">checks public addresses.</tspan></text>
+      <text x="967" y="311" class="note">Sees Sydney1’s<tspan x="967" dy="24">public IP address.</tspan></text>
+    </g>
+  </g>
+  <g stroke-width="2" fill="none">
+    <path d="M148 364v25h546v-25" stroke="#80edc7"/>
+    <path d="M148 411v30h819v-77" stroke="#aed1ff"/>
+  </g>
+  <rect x="214" y="370" width="414" height="38" rx="19" fill="#224840"/>
+  <use href="#lock" x="241" y="388" color="#9af5d4"/>
+  <text x="264" y="395" class="key" style="fill:#a0f8d8">MEN tunnel · QUIC with mutual TLS 1.3</text>
+  <rect x="307" y="422" width="501" height="38" rx="19" fill="#243f5c"/>
+  <use href="#lock" x="338" y="440" color="#c2dfff"/>
+  <text x="361" y="447" class="key" style="fill:#c2dfff">HTTPS · Website data stays encrypted to the site</text>
+
+  <!-- Numbers are destination ports at each hop, never client source ports. -->
+  <text x="46" y="551" font-size="29" font-weight="700">Four parallel lanes, one exit</text>
+  <text x="46" y="585" font-size="19">Each lane has its own keys, local proxy port and QUIC connection. A request uses one lane.</text>
+  <g class="column">
+    <text x="46" y="642" class="column">LANE</text>
+    <text x="224" y="642" class="column">MAC TRAFFIC</text>
+    <text x="752" y="642" class="column" text-anchor="middle">PI · UDP</text>
+    <text x="980" y="642" class="column" text-anchor="middle">SYDNEY1 · UDP</text>
+  </g>
+  <path d="M46 660H1074M46 726H1074M46 792H1074M46 858H1074M46 924H1074" stroke="#cbd9db" stroke-width="1.5"/>
+  <g transform="translate(0 693)" color="#087b62">
+    <g class="ink" transform="translate(61)">
+      <rect x="-13" y="-11" width="26" height="22" rx="3"/><path d="M-13-4h26M-8-7.5h1"/>
+    </g>
+    <text x="90" y="7" class="lane">Browser</text>
+    <text x="224" y="7" font-size="19">Tabs, page resources and downloads</text>
+    <use href="#ports" x="615"/>
+    <text x="752" y="7" class="mono" text-anchor="middle">48524</text>
+    <text x="980" y="7" class="mono" text-anchor="middle">48520</text>
+  </g>
+  <g transform="translate(0 759)" color="#315db3">
+    <g class="ink" transform="translate(61)">
+      <path d="M-12 0a12 11 0 1 1 8 10l-8 3 2-7Z"/><path d="M-5 0h.1M0 0h.1M5 0h.1"/>
+    </g>
+    <text x="90" y="7" class="lane">Dot</text>
+    <text x="224" y="7" font-size="19">Cloud models and browser streams</text>
+    <use href="#ports" x="615"/>
+    <text x="752" y="7" class="mono" text-anchor="middle">48525</text>
+    <text x="980" y="7" class="mono" text-anchor="middle">48521</text>
+  </g>
+  <g transform="translate(0 825)" color="#7656a7">
+    <g class="ink" transform="translate(61)">
+      <circle cx="-3" cy="-3" r="9"/><path d="M4 4l8 8"/>
+    </g>
+    <text x="90" y="7" class="lane">Agents</text>
+    <text x="224" y="7" font-size="19">Web search and remote MCP tools</text>
+    <use href="#ports" x="615"/>
+    <text x="752" y="7" class="mono" text-anchor="middle">48526</text>
+    <text x="980" y="7" class="mono" text-anchor="middle">48522</text>
+  </g>
+  <g transform="translate(0 891)" color="#b35314">
+    <g class="ink" transform="translate(61)">
+      <path d="M-11-2a11 11 0 0 1 20-4l2 3m0-7v7H4M11 2a11 11 0 0 1-20 4l-2-3m0 7V3h7"/>
+    </g>
+    <text x="90" y="7" class="lane">Services</text>
+    <text x="224" y="7" font-size="19">Sign-in, profile media and sync</text>
+    <use href="#ports" x="615"/>
+    <text x="752" y="7" class="mono" text-anchor="middle">48527</text>
+    <text x="980" y="7" class="mono" text-anchor="middle">48523</text>
+  </g>
+  <text x="46" y="962" class="caption">If the relay or exit goes offline, new requests on the affected lanes fail. The helper retries the tunnel.</text>
+  <text x="46" y="990" class="caption">Ports shown are UDP destination ports. The route above shows an HTTPS connection.</text>
+</svg>

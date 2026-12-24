@@ -1,0 +1,8 @@
+[Unit]
+Description=Dot public site connection socket
+
+[Socket]
+ListenStream=/run/atlas-dot-egress.sock
+SocketGroup=atlas-dot-web
+SocketMode=0660
+RemoveOnStop=yes

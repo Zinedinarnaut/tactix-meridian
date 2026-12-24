@@ -1,0 +1,37 @@
+[Unit]
+Description=Dot autonomous planner and assessor
+Requires=atlas-dot-agent.socket atlas-noca-terminal.socket
+After=atlas-dot-agent.socket atlas-noca-terminal.socket network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+SupplementaryGroups=atlas-noca-link
+LoadCredentialEncrypted=groq:/etc/atlas-dot/groq.cred
+WorkingDirectory=/opt/atlas-noca
+ExecStart=/opt/atlas-noca/venv/bin/python -I -B /opt/atlas-noca/broker.py
+TemporaryFileSystem=/tmp:rw,nosuid,nodev,size=80M,mode=1777
+Environment=HOME=/tmp LANG=C.UTF-8
+UMask=0077
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateIPC=yes
+ProtectHome=yes
+ProtectProc=invisible
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+CapabilityBoundingSet=
+TasksMax=48
+MemoryMax=768M
+MemorySwapMax=0
+CPUWeight=25
+CPUQuota=150%
+LimitCORE=0
+TimeoutStopSec=5s

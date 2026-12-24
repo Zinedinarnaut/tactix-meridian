@@ -1,0 +1,13 @@
+[package]
+name = "atlas-shields"
+version = "0.1.0"
+description = "TACTIX Meridian request filtering and selector generation for Chromium"
+edition = "2024"
+rust-version = "1.89"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+adblock = { version = "=0.13.7", default-features = false, features = ["embedded-domain-resolver", "full-regex-handling", "css-validation"] }

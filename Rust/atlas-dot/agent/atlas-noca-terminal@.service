@@ -1,0 +1,49 @@
+[Unit]
+Description=Ephemeral Dot task terminal
+
+[Service]
+Type=exec
+DynamicUser=yes
+RootDirectory=/opt/atlas-noca/terminal-root
+BindReadOnlyPaths=/usr/bin /usr/lib
+TemporaryFileSystem=/work:rw,nosuid,nodev,size=64M,mode=1777
+TemporaryFileSystem=/tmp:rw,nosuid,nodev,noexec,size=16M,mode=1777
+WorkingDirectory=/work
+ExecStart=/usr/bin/python3 -I -B /runtime/terminal.py
+StandardInput=socket
+StandardOutput=socket
+StandardError=null
+UMask=0077
+NoNewPrivileges=yes
+MountAPIVFS=no
+PrivateNetwork=yes
+PrivateIPC=yes
+PrivateDevices=yes
+ProtectProc=invisible
+ProcSubset=pid
+InaccessiblePaths=/sys -/dev/log /run
+RestrictAddressFamilies=AF_UNIX
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+CapabilityBoundingSet=
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+SystemCallArchitectures=native
+SystemCallFilter=~@mount @raw-io @reboot @debug @privileged @module @swap @obsolete @keyring io_uring_setup
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+TasksMax=32
+MemoryMax=256M
+MemorySwapMax=0
+CPUQuota=100%
+CPUWeight=10
+LimitNOFILE=128
+LimitCORE=0
+KillMode=control-group
+TimeoutStopSec=2
+RuntimeMaxSec=265

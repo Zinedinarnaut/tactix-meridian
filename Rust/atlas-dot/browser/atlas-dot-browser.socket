@@ -1,0 +1,13 @@
+[Unit]
+Description=Dot private research browser socket
+Requires=atlas-dot-egress.socket
+After=atlas-dot-egress.socket
+
+[Socket]
+ListenStream=/run/atlas-dot-browser.sock
+SocketGroup=atlas-dot-access
+SocketMode=0660
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

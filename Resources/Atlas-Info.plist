@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>Atlas</string>
+<key>CFBundleIdentifier</key><string>com.ziz.native-atlas</string>
+<key>CFBundleName</key><string>TACTIX Meridian</string>
+<key>CFBundleDocumentTypes</key>
+<array><dict>
+    <key>CFBundleTypeName</key><string>HTML document</string>
+    <key>CFBundleTypeRole</key><string>Viewer</string>
+    <key>LSHandlerRank</key><string>Alternate</string>
+    <key>LSItemContentTypes</key><array><string>public.html</string><string>public.xhtml</string></array>
+</dict></array>
+<key>CFBundleURLTypes</key><array><dict><key>CFBundleURLName</key><string>com.ziz.atlas.authentication</string><key>CFBundleURLSchemes</key><array><string>atlas-auth</string></array></dict><dict><key>CFBundleURLName</key><string>com.ziz.atlas.web</string><key>CFBundleTypeRole</key><string>Viewer</string><key>CFBundleURLSchemes</key><array><string>http</string><string>https</string></array></dict></array>
+<key>CFBundleDisplayName</key><string>TACTIX Meridian</string>
+<key>CFBundleIconFile</key><string>Meridian</string>
+<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+<key>CFBundleGetInfoString</key><string>TACTIX Meridian browser by TACTIX Engineering</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.49.3</string>
+<key>CFBundleVersion</key><string>69</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSPrincipalClass</key><string>NCApplication</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSMicrophoneUsageDescription</key><string>Use the microphone for dictation or an in-app voice call with your Dot.</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>Transcribe speech during dictation, Dot voice calls and audio files you select.</string>
+<key>NSCameraUsageDescription</key><string>Allow camera access for websites when you choose to grant it.</string>
+<key>NSBluetoothAlwaysUsageDescription</key><string>Use Bluetooth to verify that your phone is nearby when you choose its passkey to sign in to a website.</string>
+<key>NSLocalNetworkUsageDescription</key><string>Connect securely to your home services and stream Dot’s browser directly from your paired device on this network.</string>
+<key>NSHumanReadableCopyright</key><string>© 2026 TACTIX Engineering. Chromium/CEF licenses are included.</string>
+</dict></plist>

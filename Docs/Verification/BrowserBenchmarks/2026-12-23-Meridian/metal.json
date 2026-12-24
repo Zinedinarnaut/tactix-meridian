@@ -1,0 +1,18 @@
+{
+  "Chrome": {
+    "action": "done",
+    "webglPixel": true,
+    "webgpuCompute": true,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "fallback": false,
+    "vendor": "apple"
+  },
+  "Atlas": {
+    "action": "done",
+    "webglPixel": true,
+    "webgpuCompute": true,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "fallback": false,
+    "vendor": "apple"
+  }
+}

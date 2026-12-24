@@ -1,0 +1,17 @@
+[package]
+name = "atlas-status"
+description = "On-demand local data service checks for paired TACTIX Meridian clients"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+publish = false
+
+[dependencies]
+postgres = "0.19"
+redis = { version = "0.32", default-features = false }
+serde_json = "1"
+url = "2"
+
+[profile.release]
+opt-level = 1
+strip = true

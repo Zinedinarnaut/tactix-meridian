@@ -1,0 +1,34 @@
+[Unit]
+Description=Dot local HTTPS route
+Wants=network-online.target tailscaled.service
+After=network-online.target tailscaled.service
+StartLimitIntervalSec=0
+
+[Service]
+EnvironmentFile=/etc/atlas-dot-lan.conf
+ExecStart=/usr/local/bin/atlas-dot-lan ${ATLAS_LAN_BIND} ${ATLAS_DOT_HOST} ${ATLAS_TAIL_IP}
+Restart=on-failure
+RestartSec=5
+DynamicUser=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+LimitCORE=0
+UMask=0077
+TasksMax=40
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target

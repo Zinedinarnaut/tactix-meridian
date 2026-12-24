@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "postgresURL": "postgresql://atlas_test:REPLACE_TEST_DB_PASSWORD@127.0.0.1:5432/ctos_test_accounts",
+  "redisURL": "redis://atlas_test:REPLACE_TEST_REDIS_PASSWORD@127.0.0.1:6379/15"
+}

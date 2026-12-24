@@ -1,0 +1,16 @@
+{
+  "name": "Study Kit",
+  "description": "Practise a topic using notes you paste into chat.",
+  "skills": [
+    {
+      "name": "quiz-me",
+      "description": "Turn your notes into a short self-test.",
+      "instructions": "Write three questions using only my notes. Include one question that asks me to apply a concept to a new example. Put a separate answer key after all three questions. For each answer, quote the short phrase in my notes that supports it. If my notes are too sparse, ask for one specific missing detail."
+    },
+    {
+      "name": "flashcards",
+      "description": "Make cards you can copy into a study deck.",
+      "instructions": "Extract up to eight facts from my notes. Make each fact a standalone flashcard with a short question and a precise answer. Return a plain-text code block with one card per line, a single tab between question and answer, and no header. Do not add facts from outside the notes."
+    }
+  ]
+}

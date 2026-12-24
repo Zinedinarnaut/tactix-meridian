@@ -1,0 +1,11 @@
+[Unit]
+Description=Atlas Relay private HTTPS connector
+
+[Socket]
+ListenStream=/run/atlas-route.sock
+SocketMode=0660
+SocketGroup=atlas-route
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

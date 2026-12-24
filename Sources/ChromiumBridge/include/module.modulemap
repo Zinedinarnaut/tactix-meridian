@@ -1,0 +1,4 @@
+module ChromiumBridge {
+    header "ChromiumBridge.h"
+    export *
+}

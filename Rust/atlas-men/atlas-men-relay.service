@@ -1,0 +1,38 @@
+[Unit]
+Description=Meridian MEN fixed encrypted relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+EnvironmentFile=/etc/atlas-men-relay/relay.conf
+ExecStart=/usr/local/bin/atlas-men-relay relay --address ${MEN_ADDRESS} --client ${MEN_CLIENT} --exit ${MEN_EXIT}
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+ProtectClock=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=
+# The per-host drop-in allows just the Mac and the exit as individual /32s.
+IPAddressDeny=any
+SocketBindDeny=any
+SocketBindAllow=ipv4:udp
+MemoryMax=64M
+TasksMax=16
+LimitNOFILE=160
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

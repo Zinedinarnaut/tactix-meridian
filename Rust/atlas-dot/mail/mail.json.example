@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "model": false,
+  "mailbox": "dot@mail.example.invalid",
+  "owner": "owner@example.invalid",
+  "imap": "imap.example.invalid",
+  "smtp": "smtp.example.invalid",
+  "authserv": "mx.example.invalid",
+  "password": "REPLACE_MAILBOX_APP_PASSWORD"
+}

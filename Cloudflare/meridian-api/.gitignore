@@ -1,0 +1,6 @@
+node_modules/
+.cloudflare/
+dist/
+.dev.vars*
+secrets*.json
+worker.json

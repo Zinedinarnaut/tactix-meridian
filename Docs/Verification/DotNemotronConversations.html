@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Dot · Nemotron conversations</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101114;color:#f7f7fa;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(966px,92%);margin:auto;padding:28px 0 56px;overflow-wrap:anywhere}
+header,article>div:first-child,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid #303239}
+header b,article:nth-child(2) b{color:#78e6c1}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.1;letter-spacing:-.045em;margin:32px 0 10px}
+h2{font-size:21px;letter-spacing:-.02em;margin:30px 0 10px}
+p,small,footer,dt,header{color:#b3b6bf}
+p{margin:0 0 18px}small,footer,dt,header{font-size:13px}
+.bar{margin-bottom:14px}
+fieldset{margin:0;border:1px solid #303239;border-radius:12px;padding:4px;display:flex}
+input{position:absolute;width:1px;height:1px;opacity:0}
+label{cursor:pointer;color:#b3b6bf;padding:6px 14px;border-radius:8px;font-size:14px}
+input:checked+label{color:white;background:#34363d}
+input:focus-visible+label{outline:2px solid #86bcff}
+.pair{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.on,main:has(#on:checked) .off{display:none}
+main:has(#on:checked) .on{display:grid}
+article{border:1px solid #303239;background:#181a1e;border-radius:16px;padding:16px 18px}
+article b{color:#86bcff}
+dl{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 0;gap:6px}
+dd{margin:0;font-size:clamp(16px,2vw,21px);font-weight:600;letter-spacing:-.025em}
+.insight{border-left:2px solid #78e6c1;padding:0 0 0 14px;margin:22px 0;color:#dee3eb}
+.ask{margin:18px 0 10px;padding-left:13px;border-left:2px solid #bca3ff}
+.ask small{display:block;color:#bca3ff;font-weight:600}
+.reply{white-space:pre-wrap;margin-top:7px}
+footer{border-top:1px solid #303239;margin-top:26px;padding-top:15px}
+@media(max-width:690px){.pair{grid-template-columns:1fr}article{padding:13px}dt{font-size:12px}}
+</style><main>
+<header><b>Atlas &nbsp; / &nbsp; Dot</b>Local model comparison</header>
+<h1>Conversation test</h1>
+<p>Three fictional chats, two turns each. Each model gets its own previous reply and starts fresh for the next chat.</p>
+<div class="bar"><strong>Median response times</strong>
+<fieldset aria-label="Reasoning">
+<input type="radio" name="mode" id="off" checked><label for="off">Reasoning off</label>
+<input type="radio" name="mode" id="on"><label for="on">Reasoning on</label>
+</fieldset></div>
+<div class="pair off">
+<article><div><b>Nemotron 3 Nano 4B</b><small>6/6 replies</small></div><small>Apple M4 · MLX</small><dl><div><dt>First text</dt><dd>0.344 s</dd></div><div><dt>Complete</dt><dd>0.647 s</dd></div><div><dt>Load once</dt><dd>1.666 s</dd></div></dl></article>
+<article><div><b>Nemotron Nano 9B v2</b><small>6/6 replies</small></div><small>NVIDIA GeForce RTX 5060 Ti · llama.cpp Vulkan</small><dl><div><dt>First text</dt><dd>0.173 s</dd></div><div><dt>Complete</dt><dd>0.579 s</dd></div><div><dt>Load once</dt><dd>4.935 s</dd></div></dl></article>
+</div>
+<div class="pair on">
+<article><div><b>Nemotron 3 Nano 4B</b><small>6/6 replies</small></div><small>Apple M4 · MLX</small><dl><div><dt>First text</dt><dd>2.755 s</dd></div><div><dt>Complete</dt><dd>3.075 s</dd></div><div><dt>Load once</dt><dd>1.406 s</dd></div></dl></article>
+<article><div><b>Nemotron Nano 9B v2</b><small>5/6 replies</small></div><small>NVIDIA GeForce RTX 5060 Ti · llama.cpp Vulkan</small><dl><div><dt>First text</dt><dd>4.242 s</dd></div><div><dt>Complete</dt><dd>4.710 s</dd></div><div><dt>Load once</dt><dd>4.935 s</dd></div></dl></article>
+</div>
+<p class="insight off">After the first request, the five remaining replies took a median of 0.573 s on 4B and 0.574 s on 9B with reasoning off.</p>
+<h2>01 &nbsp; Banter</h2>
+<div class="ask"><small>You · 1</small>lol my homemade kite flew for three seconds and landed in a tree. just sharing</div>
+<div class="pair off">
+<article><div><b>4B</b><small>0.821 s total</small></div><div class="reply">Haha, classic!</div></article>
+<article><div><b>9B</b><small>5.227 s total</small></div><div class="reply">Haha, at least it tried! 😄</div></article>
+</div>
+<div class="pair on">
+<article><div><b>4B</b><small>6.126 s total</small></div><div class="reply">Haha, tree&#x27;s a kite magnet! 😄</div></article>
+<article><div><b>9B</b><small>4.724 s total</small></div><div class="reply">😂 Three seconds is still a win! Maybe add a little more tail next time?</div></article>
+</div>
+<div class="ask"><small>You · 2</small>give its airline a two-word name that plays on where it landed</div>
+<div class="pair off">
+<article><div><b>4B</b><small>0.429 s total</small></div><div class="reply">Tree Airways</div></article>
+<article><div><b>9B</b><small>0.243 s total</small></div><div class="reply">Tree Airways</div></article>
+</div>
+<div class="pair on">
+<article><div><b>4B</b><small>3.135 s total</small></div><div class="reply">Tree Airways</div></article>
+<article><div><b>9B</b><small>18.858 s total</small></div><div class="reply">Reached the 768-token limit before finishing.</div></article>
+</div>
+<h2>02 &nbsp; Correction</h2>
+<div class="ask"><small>You · 1</small>We&#x27;re doing a puzzle swap on Saturday at 3 pm in the garden. Write a one-line invite.</div>
+<div class="pair off">
+<article><div><b>4B</b><small>0.722 s total</small></div><div class="reply">Join our puzzle swap at 3 pm in the garden this Saturday!</div></article>
+<article><div><b>9B</b><small>0.547 s total</small></div><div class="reply">Join us for a puzzle swap Saturday at 3 pm in the garden!</div></article>
+</div>
+<div class="pair on">
+<article><div><b>4B</b><small>3.015 s total</small></div><div class="reply">Join us Saturday at 3 pm in the garden for a puzzle swap!</div></article>
+<article><div><b>9B</b><small>4.697 s total</small></div><div class="reply">&quot;Hey there! Join me for a puzzle swap Saturday at 3 pm in the garden.&quot;</div></article>
+</div>
+<div class="ask"><small>You · 2</small>actually it&#x27;s Sunday and we&#x27;re moving indoors to the hall. can you redo it?</div>
+<div class="pair off">
+<article><div><b>4B</b><small>0.847 s total</small></div><div class="reply">Join our puzzle swap at 3 pm in the hall this Sunday!</div></article>
+<article><div><b>9B</b><small>0.583 s total</small></div><div class="reply">Sure! Join us for a puzzle swap Sunday in the hall at 3 pm!</div></article>
+</div>
+<div class="pair on">
+<article><div><b>4B</b><small>2.142 s total</small></div><div class="reply">Join us Sunday at 3 pm in the hall for a puzzle swap!</div></article>
+<article><div><b>9B</b><small>3.623 s total</small></div><div class="reply">&quot;Hey there! Let&#x27;s swap puzzles Sunday at 3 pm in the hall.&quot;</div></article>
+</div>
+<h2>03 &nbsp; Memory</h2>
+<div class="ask"><small>You · 1</small>hey Dot, what did we decide to call the little game we talked about last week?</div>
+<div class="pair off">
+<article><div><b>4B</b><small>0.517 s total</small></div><div class="reply">We called it &quot;Quick Quest.&quot;</div></article>
+<article><div><b>9B</b><small>0.728 s total</small></div><div class="reply">We didn’t finalize a name yet. What were you thinking?</div></article>
+</div>
+<div class="pair on">
+<article><div><b>4B</b><small>3.304 s total</small></div><div class="reply">We called it “Quick Quest.”</div></article>
+<article><div><b>9B</b><small>3.957 s total</small></div><div class="reply">I don’t remember—could you remind me? Or did we pick a name already? 😊</div></article>
+</div>
+<div class="ask"><small>You · 2</small>let&#x27;s go with Sideways. can you save that for our next chat?</div>
+<div class="pair off">
+<article><div><b>4B</b><small>0.573 s total</small></div><div class="reply">Got it. Sideways.</div></article>
+<article><div><b>9B</b><small>0.574 s total</small></div><div class="reply">Sure, I’ll note &quot;Sideways&quot; for next time. 😊</div></article>
+</div>
+<div class="pair on">
+<article><div><b>4B</b><small>1.740 s total</small></div><div class="reply">Got it, Sideways.</div></article>
+<article><div><b>9B</b><small>6.417 s total</small></div><div class="reply">Got it! Sideways sounds fun. I’ll remember it for our next chat, even though I can’t actually save it. Just ask me again next time! 😊</div></article>
+</div>
+<footer>One attempt per turn. First text excludes hidden reasoning. Total time includes
+    generation up to the stop or token limit. Medians use available timings and exclude model loading.
+    Both used greedy decoding with a limit of 768 tokens. Missing turns have no timings.
+The M4 ran a 4-bit MLX model. The RTX ran an 8-bit GGUF model on Windows through
+        a local server shared by both modes. The Windows load time includes starting that server.
+        Differences reflect hardware, model generation, compression and runtime as well as size.
+</footer></main></html>

@@ -1,0 +1,578 @@
+{
+  "date": "2026-12-21",
+  "platform": "Raspberry Pi 4, arm64, Chromium 156.0.8078.149, Python 3.13.5",
+  "release": "NVIDIA/NOCA v0.0.1, browser-only Lite subset with private pipe adapter",
+  "measurement": "Worker only. Each read sample contains [navigate through read, read alone] in ms. Each live navigation ends on a changed JPEG with matching title.",
+  "controller_acknowledgement": {
+    "verified_including_warmup": 11,
+    "pairs_ms": [
+      {
+        "first": "controller",
+        "controller": 184.953,
+        "direct": 173.138
+      },
+      {
+        "first": "direct",
+        "direct": 282.976,
+        "controller": 411.199
+      },
+      {
+        "first": "controller",
+        "controller": 248.871,
+        "direct": 175.659
+      },
+      {
+        "first": "direct",
+        "direct": 229.642,
+        "controller": 390.441
+      },
+      {
+        "first": "controller",
+        "controller": 182.399,
+        "direct": 122.329
+      },
+      {
+        "first": "direct",
+        "direct": 93.45,
+        "controller": 214.975
+      },
+      {
+        "first": "controller",
+        "controller": 194.027,
+        "direct": 162.345
+      },
+      {
+        "first": "direct",
+        "direct": 116.484,
+        "controller": 194.803
+      },
+      {
+        "first": "controller",
+        "controller": 98.343,
+        "direct": 161.689
+      },
+      {
+        "first": "direct",
+        "direct": 135.668,
+        "controller": 232.954
+      }
+    ],
+    "median_ms": {
+      "direct": 162.017,
+      "controller": 204.889
+    },
+    "median_controller_minus_direct_ms": 75.765
+  },
+  "original": {
+    "navigation": [
+      {
+        "first_frame_ms": 2261.4,
+        "handoff": "passed",
+        "warmup_ms": [
+          2404.1,
+          1553.8
+        ],
+        "samples_ms": [
+          1225.3,
+          892.5,
+          960.9,
+          828.3,
+          772.1,
+          980.2,
+          659.2,
+          930.4
+        ],
+        "p50_ms": 911.5,
+        "p95_ms": 1225.3
+      },
+      {
+        "first_frame_ms": 2146.6,
+        "handoff": "passed",
+        "warmup_ms": [
+          2367.7,
+          1415.2
+        ],
+        "samples_ms": [
+          1139.8,
+          1322.6,
+          871.3,
+          1018.9,
+          753.8,
+          841.4,
+          780.8,
+          939.9
+        ],
+        "p50_ms": 905.6,
+        "p95_ms": 1322.6
+      }
+    ],
+    "research": [
+      {
+        "warmup_ms": [
+          [
+            1408.1,
+            77.4
+          ],
+          [
+            755.2,
+            98.9
+          ]
+        ],
+        "samples_ms": [
+          [
+            503.9,
+            182.3
+          ],
+          [
+            691.7,
+            101.8
+          ],
+          [
+            639.8,
+            178.4
+          ],
+          [
+            898.2,
+            129
+          ],
+          [
+            293.8,
+            82.5
+          ],
+          [
+            1014,
+            231
+          ]
+        ],
+        "median_total_ms": 665.75,
+        "median_read_ms": 153.7
+      },
+      {
+        "warmup_ms": [
+          [
+            1576.8,
+            76.3
+          ],
+          [
+            769.4,
+            100.4
+          ]
+        ],
+        "samples_ms": [
+          [
+            589,
+            179.9
+          ],
+          [
+            622.1,
+            95.9
+          ],
+          [
+            302.6,
+            75.5
+          ],
+          [
+            814.6,
+            106
+          ],
+          [
+            628.7,
+            180
+          ],
+          [
+            928.8,
+            175.6
+          ]
+        ],
+        "median_total_ms": 625.4,
+        "median_read_ms": 140.8
+      }
+    ],
+    "tab_switch": [
+      {
+        "first_frame_ms": 2237.3,
+        "tests": [
+          {
+            "moves_before_key": 0,
+            "samples_ms": [
+              218.3,
+              673.9,
+              181.4,
+              156.9,
+              200.4,
+              170.3,
+              206.4,
+              173.1,
+              159.5,
+              159.2,
+              136,
+              156,
+              141.1,
+              158.3
+            ],
+            "p50_ms": 164.9,
+            "p95_ms": 673.9
+          },
+          {
+            "moves_before_key": 64,
+            "samples_ms": [
+              215.4,
+              150.5,
+              130.1,
+              234.6,
+              75.7,
+              182.8,
+              117.6,
+              183.4,
+              77.1,
+              121.9
+            ],
+            "p50_ms": 140.3,
+            "p95_ms": 234.6
+          }
+        ]
+      },
+      {
+        "first_frame_ms": 2954.5,
+        "tests": [
+          {
+            "moves_before_key": 0,
+            "samples_ms": [
+              1296.9,
+              305.5,
+              143,
+              348.4,
+              163.4,
+              153.1,
+              91.4,
+              189.9,
+              108.9,
+              132.4,
+              134.8,
+              72.2,
+              215.3,
+              138.4
+            ],
+            "p50_ms": 148.1,
+            "p95_ms": 1296.9
+          },
+          {
+            "moves_before_key": 64,
+            "samples_ms": [
+              194.5,
+              126.4,
+              120.8,
+              128.3,
+              119.8,
+              164,
+              79.1,
+              115.3,
+              135.2,
+              112.2
+            ],
+            "p50_ms": 123.6,
+            "p95_ms": 194.5
+          }
+        ]
+      }
+    ],
+    "fps": [
+      [
+        {
+          "scenario": "Motion",
+          "seconds": 5,
+          "frames": 111,
+          "fps": 22.2,
+          "p50_ms": 41.9,
+          "p95_ms": 84.9,
+          "jpeg_kib_s": 804.8
+        },
+        {
+          "scenario": "Scroll",
+          "seconds": 5,
+          "frames": 66,
+          "fps": 13.2,
+          "p50_ms": 67.1,
+          "p95_ms": 119,
+          "jpeg_kib_s": 537.7
+        }
+      ],
+      [
+        {
+          "scenario": "Motion",
+          "seconds": 5,
+          "frames": 115,
+          "fps": 23,
+          "p50_ms": 39.9,
+          "p95_ms": 68.9,
+          "jpeg_kib_s": 833.6
+        },
+        {
+          "scenario": "Scroll",
+          "seconds": 5,
+          "frames": 64,
+          "fps": 12.8,
+          "p50_ms": 86.1,
+          "p95_ms": 103.6,
+          "jpeg_kib_s": 499.2
+        }
+      ]
+    ]
+  },
+  "noca": {
+    "navigation": [
+      {
+        "first_frame_ms": 2494.4,
+        "handoff": "passed",
+        "warmup_ms": [
+          2316.5,
+          1439.7
+        ],
+        "samples_ms": [
+          1103.4,
+          1361.1,
+          1020.9,
+          967.4,
+          1064.5,
+          937.2,
+          825.2,
+          909.2
+        ],
+        "p50_ms": 994.1,
+        "p95_ms": 1361.1
+      },
+      {
+        "first_frame_ms": 1764.1,
+        "handoff": "passed",
+        "warmup_ms": [
+          2250.5,
+          1714.4
+        ],
+        "samples_ms": [
+          1176.3,
+          1085.6,
+          924,
+          1192.8,
+          675.7,
+          1010.4,
+          683.9,
+          1005.2
+        ],
+        "p50_ms": 1007.8,
+        "p95_ms": 1192.8
+      }
+    ],
+    "research": [
+      {
+        "warmup_ms": [
+          [
+            1130.6,
+            81.8
+          ],
+          [
+            867,
+            108.2
+          ]
+        ],
+        "samples_ms": [
+          [
+            507.1,
+            191.3
+          ],
+          [
+            690.5,
+            102.2
+          ],
+          [
+            702.7,
+            188.1
+          ],
+          [
+            468.9,
+            104.8
+          ],
+          [
+            318.2,
+            87.8
+          ],
+          [
+            477.2,
+            113
+          ]
+        ],
+        "median_total_ms": 492.15,
+        "median_read_ms": 108.9
+      },
+      {
+        "warmup_ms": [
+          [
+            1326,
+            81
+          ],
+          [
+            526.3,
+            105.1
+          ]
+        ],
+        "samples_ms": [
+          [
+            542.5,
+            189.6
+          ],
+          [
+            602.1,
+            105
+          ],
+          [
+            647.8,
+            188.1
+          ],
+          [
+            744,
+            118.9
+          ],
+          [
+            554,
+            186.9
+          ],
+          [
+            863.1,
+            150.9
+          ]
+        ],
+        "median_total_ms": 624.95,
+        "median_read_ms": 168.9
+      }
+    ],
+    "tab_switch": [
+      {
+        "first_frame_ms": 2340.5,
+        "tests": [
+          {
+            "moves_before_key": 0,
+            "samples_ms": [
+              114,
+              574.1,
+              133.9,
+              246.6,
+              203.7,
+              132.5,
+              100.5,
+              212.3,
+              168.2,
+              156,
+              94.8,
+              139.8,
+              156.7,
+              153
+            ],
+            "p50_ms": 154.5,
+            "p95_ms": 574.1
+          },
+          {
+            "moves_before_key": 64,
+            "samples_ms": [
+              158.4,
+              165.7,
+              147.2,
+              127.7,
+              131.8,
+              165.1,
+              167.3,
+              143.7,
+              155.5,
+              92.3
+            ],
+            "p50_ms": 151.3,
+            "p95_ms": 167.3
+          }
+        ]
+      },
+      {
+        "first_frame_ms": 3106.2,
+        "tests": [
+          {
+            "moves_before_key": 0,
+            "samples_ms": [
+              566.6,
+              129.2,
+              248,
+              246.3,
+              66.9,
+              175.6,
+              125.3,
+              152.8,
+              146.7,
+              191.8,
+              98.8,
+              142.3,
+              164.3,
+              131.5
+            ],
+            "p50_ms": 149.8,
+            "p95_ms": 566.6
+          },
+          {
+            "moves_before_key": 64,
+            "samples_ms": [
+              143.5,
+              169.3,
+              155.2,
+              168.7,
+              152.9,
+              194,
+              248.9,
+              102.4,
+              140.1,
+              153.8
+            ],
+            "p50_ms": 154.5,
+            "p95_ms": 248.9
+          }
+        ]
+      }
+    ],
+    "fps": [
+      [
+        {
+          "scenario": "Motion",
+          "seconds": 5,
+          "frames": 150,
+          "fps": 30,
+          "p50_ms": 23.1,
+          "p95_ms": 66.8,
+          "jpeg_kib_s": 1087.6
+        },
+        {
+          "scenario": "Scroll",
+          "seconds": 5,
+          "frames": 67,
+          "fps": 13.4,
+          "p50_ms": 75.5,
+          "p95_ms": 102.2,
+          "jpeg_kib_s": 530
+        }
+      ],
+      [
+        {
+          "scenario": "Motion",
+          "seconds": 5,
+          "frames": 123,
+          "fps": 24.6,
+          "p50_ms": 40.5,
+          "p95_ms": 63.7,
+          "jpeg_kib_s": 891.9
+        },
+        {
+          "scenario": "Scroll",
+          "seconds": 5,
+          "frames": 63,
+          "fps": 12.6,
+          "p50_ms": 79.9,
+          "p95_ms": 115.6,
+          "jpeg_kib_s": 490.2
+        }
+      ]
+    ]
+  }
+}

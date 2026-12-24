@@ -1,0 +1,13 @@
+[Unit]
+Description=TACTIX Meridian local service timings
+
+[Socket]
+ListenStream=/run/atlas-status.sock
+Accept=yes
+SocketMode=0660
+SocketGroup=atlas-status
+MaxConnections=2
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

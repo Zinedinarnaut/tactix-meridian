@@ -1,0 +1,25 @@
+[package]
+name = "atlas-core"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+atlas-search = { path = "../atlas-search" }
+# Only Rig's provider encoder runs here. Atlas owns credentials and transport.
+rig-core = { version = "=0.47.2", default-features = false }
+# Rig has a TRACE path that can print request bodies. Compile it out.
+tracing = { version = "0.1", default-features = false, features = ["max_level_off"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"

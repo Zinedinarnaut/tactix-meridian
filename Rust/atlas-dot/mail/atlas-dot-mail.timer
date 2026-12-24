@@ -1,0 +1,12 @@
+[Unit]
+Description=Check the dedicated Dot mailbox once a minute
+ConditionPathExists=/etc/atlas-dot-mail/mail.cred
+
+[Timer]
+OnBootSec=45s
+OnUnitInactiveSec=1min
+AccuracySec=10s
+Unit=atlas-dot-mail.service
+
+[Install]
+WantedBy=timers.target
